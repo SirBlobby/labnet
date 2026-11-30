@@ -32,7 +32,7 @@ Authentik identity provider for single sign-on across lab services.
 
 | Variable                        | Description                                         |
 |---------------------------------|-----------------------------------------------------|
-| AUTHENTIK_TAG                   | Image version, `2026.8.3`                           |
+| AUTHENTIK_TAG                   | Image version, `2026.8.7`                           |
 | AUTHENTIK_SECRET_KEY            | Cookie signing key, never change it after install   |
 | AUTHENTIK_POSTGRESQL__PASSWORD  | Password for the `authentik` Postgres role          |
 | AUTHENTIK_BOOTSTRAP_PASSWORD    | Password for `akadmin`, only read on the first start |
