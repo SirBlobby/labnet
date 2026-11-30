@@ -52,7 +52,7 @@ Blueprints are applied when the worker starts and again every hour. On the very 
 
 ## Memory
 
-oracle has 951 MiB of memory and the OS uses about 350 MiB. The stack has no memory limits or memory tuning and runs with the Authentik and Postgres defaults. With limits, upgrade migrations were pushed into swap and took far too long.
+oracle has 951 MiB of memory and the OS uses about 350 MiB. The stack has no memory limits, with limits upgrade migrations were pushed into swap and took far too long. It runs one web worker (`AUTHENTIK_WEB__WORKERS=1`) and one worker thread (`AUTHENTIK_WORKER__THREADS=1`). With the default of two web workers both start from swap, take longer than the gunicorn timeout and are killed in a loop.
 
 NPM, Netbird and Dockge together use under 100 MB when idle.
 

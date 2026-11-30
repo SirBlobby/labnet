@@ -28,6 +28,7 @@ services:
       AUTHENTIK_POSTGRESQL__HOST: authentik-postgres
       AUTHENTIK_POSTGRESQL__USER: authentik
       AUTHENTIK_POSTGRESQL__NAME: authentik
+      AUTHENTIK_WEB__WORKERS: 1
     ports:
       - 8083:9000
     volumes:
@@ -49,6 +50,7 @@ services:
       AUTHENTIK_POSTGRESQL__HOST: authentik-postgres
       AUTHENTIK_POSTGRESQL__USER: authentik
       AUTHENTIK_POSTGRESQL__NAME: authentik
+      AUTHENTIK_WORKER__THREADS: 1
     volumes:
       - ./data/authentik:/data
       - ./certs:/certs
