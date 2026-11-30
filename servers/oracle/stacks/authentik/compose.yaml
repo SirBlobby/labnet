@@ -3,9 +3,6 @@ services:
     image: postgres:16
     container_name: authentik-postgres
     restart: unless-stopped
-    command: -c shared_buffers=32MB
-    mem_limit: 96m
-    memswap_limit: 256m
     environment:
       POSTGRES_USER: authentik
       POSTGRES_DB: authentik
@@ -26,15 +23,12 @@ services:
     restart: unless-stopped
     command: server
     shm_size: 512mb
-    mem_limit: 384m
-    memswap_limit: 1g
     env_file:
       - .env
     environment:
       AUTHENTIK_POSTGRESQL__HOST: authentik-postgres
       AUTHENTIK_POSTGRESQL__USER: authentik
       AUTHENTIK_POSTGRESQL__NAME: authentik
-      AUTHENTIK_WEB__WORKERS: 1
     ports:
       - 8083:9000
     volumes:
@@ -51,15 +45,12 @@ services:
     command: worker
     user: root
     shm_size: 512mb
-    mem_limit: 192m
-    memswap_limit: 768m
     env_file:
       - .env
     environment:
       AUTHENTIK_POSTGRESQL__HOST: authentik-postgres
       AUTHENTIK_POSTGRESQL__USER: authentik
       AUTHENTIK_POSTGRESQL__NAME: authentik
-      AUTHENTIK_WORKER__THREADS: 1
     volumes:
       - ./data/authentik:/data
       - ./certs:/certs

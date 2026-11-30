@@ -52,17 +52,11 @@ Blueprints are applied when the worker starts and again every hour. On the very 
 
 ## Memory
 
-oracle has 951 MiB of memory and the OS uses about 350 MiB, so the stack is capped and tuned to leave room for NPM and Netbird.
-
-| Container          | Memory limit | Memory and swap limit | Tuning                       |
-|--------------------|--------------|-----------------------|------------------------------|
-| authentik-server   | 384 MB       | 1 GB                  | `AUTHENTIK_WEB__WORKERS=1`   |
-| authentik-worker   | 192 MB       | 768 MB                | `AUTHENTIK_WORKER__THREADS=1` |
-| authentik-postgres | 96 MB        | 256 MB                | `shared_buffers=32MB`        |
+oracle has 951 MiB of memory and the OS uses about 350 MiB. The stack has no memory limits or memory tuning and runs with the Authentik and Postgres defaults. With limits, upgrade migrations were pushed into swap and took far too long.
 
 NPM, Netbird and Dockge together use under 100 MB when idle.
 
-Authentik recommends 2 GB of memory. Here it runs partly from the swap file, so the first start and logins are slow. Check usage with `docker stats`.
+Authentik recommends 2 GB of memory. Here it runs partly from the 2 GB swap file, so the first start, upgrades and logins are slow. Check usage with `docker stats` and `free -m`. Without limits, a memory spike in Authentik can push NPM and Netbird into swap or trigger the kernel OOM killer.
 
 ## NPM proxy host
 
