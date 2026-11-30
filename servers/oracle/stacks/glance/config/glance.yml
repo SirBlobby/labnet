@@ -76,6 +76,10 @@ pages:
                 url: http://docker.robotics.lab
                 check-url: http://172.17.0.1:5001
                 icon: di:dockge
+              - title: Beszel
+                url: http://beszel.robotics.lab
+                check-url: http://172.17.0.1:8085
+                icon: di:beszel
 
   - name: ARC
     columns:
@@ -116,9 +120,6 @@ pages:
               - title: RustFS
                 url: http://${UGREEN_HOST}:9001
                 icon: di:rustfs
-              - title: Beszel
-                url: http://${UGREEN_HOST}:8090
-                icon: di:beszel
               - title: Dockge
                 url: http://${UGREEN_HOST}:5001
                 icon: di:dockge

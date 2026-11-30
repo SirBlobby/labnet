@@ -5,7 +5,7 @@
 | Host        | UGREEN DXP NAS (`DXP-ASRC`)   |
 | OS          | UGOS Pro (Debian 12)          |
 | Role        | Storage, central database, photos, object storage |
-| Stacks      | database, rustfs, immich, beszel, beszel-agent, dockge |
+| Stacks      | database, rustfs, immich, beszel-agent, dockge |
 | STACKS_DIR  | /volume1/docker/stacks        |
 | Repository  | /volume1/docker/labnet        |
 | LAN IP      | 192.168.1.244                 |
@@ -24,7 +24,6 @@
 | 6379 | tcp      | Valkey            | `DATABASE_BIND_ADDRESS` | VPN       |
 | 9000 | tcp      | RustFS S3 API     | `RUSTFS_BIND_ADDRESS`   | LAN, VPN  |
 | 9001 | tcp      | RustFS console    | `RUSTFS_BIND_ADDRESS`   | LAN, VPN  |
-| 8090 | tcp      | Beszel hub        | `BESZEL_BIND_ADDRESS`   | LAN, VPN  |
 | 45876 | tcp     | Beszel agent      | host                    | LAN, VPN  |
 | 9443 | tcp      | UGOS web UI       | host                    | LAN       |
 | 9999 | tcp      | UGOS web UI       | host                    | LAN       |
@@ -42,7 +41,7 @@ See [VPN access](../vpn-access.md) to change what is reachable from the LAN.
    ```
    docker compose version
    systemctl --version | head -1
-   sudo ss -ltnp | grep -E ':(2283|5001|5432|6379|8090|9000|9001|45876) '
+   sudo ss -ltnp | grep -E ':(2283|5001|5432|6379|9000|9001|45876) '
    ls -d /volume*
    ```
    The `ss` line must print nothing. If the pool is not `/volume1`, change `STACKS_DIR` in `server.local.env`
@@ -105,8 +104,6 @@ Do these right away, the first visitor becomes the admin:
 | Dockge  | `http://192.168.1.244:5001`  | Create the admin account                 |
 | Immich  | `http://192.168.1.244:2283`  | Create the admin account, see [immich](../stacks/immich.md) |
 | RustFS  | `http://192.168.1.244:9001`  | Keys from `sudo grep RUSTFS_ /volume1/docker/stacks/rustfs/.env` |
-| Beszel  | `http://192.168.1.244:8090`  | Create the admin account, see [beszel](../stacks/beszel.md) |
-
 ### 6. Check
 
 ```
@@ -129,9 +126,7 @@ sudo bash /volume1/docker/labnet/servers/ugreen/update.sh
 |-----------------------------------------|--------------------------|
 | `/volume1/docker/stacks/database/data`  | Central Postgres, Valkey |
 | `/volume1/docker/stacks/immich/data`    | Photos and Immich database |
-| `/volume1/docker/stacks/rustfs/data`    | Object storage           |
-| `/volume1/docker/stacks/beszel/data`    | Monitoring history and hub key |
-| The `.env` files above                  | Secrets                  |
+| `/volume1/docker/stacks/rustfs/data`    | Object storage           || The `.env` files above                  | Secrets                  |
 
 Use UGOS snapshots or the UGOS backup app for these folders. For consistent database backups, see [database](../stacks/database.md#backups) and [immich](../stacks/immich.md#backups).
 

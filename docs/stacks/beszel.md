@@ -1,59 +1,66 @@
 # beszel
 
-Lightweight server monitoring. The hub on ugreen collects CPU, memory, swap, disk, network, GPU and container stats from an agent on every server.
+Lightweight server monitoring. The hub on oracle collects CPU, memory, swap, disk, network, GPU and container stats from an agent on every server.
 
 | Item        | Value                                              |
 |-------------|----------------------------------------------------|
-| Hub server  | ugreen                                             |
+| Hub server  | oracle                                             |
 | Agent servers | oracle, arc, asrc, ugreen                        |
 | Images      | henrygd/beszel, henrygd/beszel-agent, henrygd/beszel-agent-nvidia (arc, asrc) |
 | Containers  | beszel, beszel-agent                               |
-| Source      | `servers/ugreen/stacks/beszel`, `servers/<name>/stacks/beszel-agent` |
-| Hub data    | `/volume1/docker/stacks/beszel/data`               |
+| Source      | `servers/oracle/stacks/beszel`, `servers/<name>/stacks/beszel-agent` |
+| Hub data    | `/opt/stacks/beszel/data`                          |
 | Agent key   | `STACKS_DIR/beszel-agent/.env`                     |
+| Address     | `http://beszel.robotics.lab`, VPN only             |
 
 ## Ports
 
-| Server | Host port                  | Container    | Protocol | Service        | Exposure  |
-|--------|----------------------------|--------------|----------|----------------|-----------|
-| ugreen | `BESZEL_BIND_ADDRESS`:8090 | beszel       | tcp      | Hub web UI     | LAN, VPN  |
-| all    | 45876                      | beszel-agent | tcp      | Agent, host network | VPN  |
+| Server | Host port | Container    | Container port | Protocol | Service        | Exposure |
+|--------|-----------|--------------|----------------|----------|----------------|----------|
+| oracle | 8085      | beszel       | 8090           | tcp      | Hub web UI     | Local    |
+| arc, asrc, ugreen | 45876 | beszel-agent | host network | tcp   | Agent          | VPN      |
 
-The agent only accepts connections from the hub that holds the matching key.
+The agent on oracle does not open a port. It talks to the hub through a socket in `/opt/stacks/beszel/socket`, so the Oracle firewall needs no change.
+
+The agents only accept connections from the hub that holds the matching key.
 
 ## Volumes
 
-| Stack        | Host                       | Container                  | Purpose                  |
-|--------------|----------------------------|----------------------------|--------------------------|
-| beszel       | ./data                     | /beszel_data               | Hub database and SSH key |
-| beszel-agent | /var/run/docker.sock       | /var/run/docker.sock       | Container stats, read only |
-| beszel-agent | ./data                     | /var/lib/beszel-agent      | Agent fingerprint        |
-| beszel-agent | /volume1/.beszel (ugreen)  | /extra-filesystems/volume1 | Disk usage of the NAS pool |
+| Stack        | Host                         | Container                  | Purpose                  |
+|--------------|------------------------------|----------------------------|--------------------------|
+| beszel       | ./data                       | /beszel_data               | Hub database and SSH key |
+| beszel       | ./socket                     | /beszel_socket             | Socket of the oracle agent |
+| beszel-agent | /var/run/docker.sock         | /var/run/docker.sock       | Container stats, read only |
+| beszel-agent | ./data                       | /var/lib/beszel-agent      | Agent fingerprint        |
+| beszel-agent | /opt/stacks/beszel/socket (oracle) | /beszel_socket       | Socket shared with the hub |
+| beszel-agent | /volume1/.beszel (ugreen)    | /extra-filesystems/volume1 | Disk usage of the NAS pool |
 
 ## Environment
 
-| Variable            | Stack        | Default  | Description                                   |
-|---------------------|--------------|----------|-----------------------------------------------|
-| BESZEL_BIND_ADDRESS | beszel       | `0.0.0.0` | Set in `servers/ugreen/server.env`           |
-| BESZEL_AGENT_LISTEN | beszel-agent | `45876`  | Port or `address:port` the agent listens on   |
-| BESZEL_AGENT_KEY    | beszel-agent | empty    | Public key of the hub, the agent does not start without it |
+| Variable            | Stack        | Default                      | Description                                   |
+|---------------------|--------------|------------------------------|-----------------------------------------------|
+| BESZEL_AGENT_LISTEN | beszel-agent | `45876`, socket on oracle    | Port, `address:port` or socket path the agent listens on |
+| BESZEL_AGENT_KEY    | beszel-agent | empty                        | Public key of the hub, the agent does not start without it |
 
 ## Setup
 
-1. Run `update.sh` on ugreen, then open `http://192.168.1.244:8090` and create the admin account
-2. In the hub click Add System and copy the public key
-3. On each server put the key in `STACKS_DIR/beszel-agent/.env` with quotes, then run `update.sh`:
+1. Run `update.sh` on oracle
+2. In the Netbird dashboard add an A record `beszel` in the `robotics.lab` zone that points to the oracle Netbird IP
+3. In NPM add a proxy host `beszel.robotics.lab` to `172.17.0.1:8085`, websockets on, access list `vpn-only`
+4. Open `http://beszel.robotics.lab` and create the admin account
+5. Click Add System and copy the public key
+6. On each server put the key in `STACKS_DIR/beszel-agent/.env` with quotes, then run `update.sh`:
    ```
    BESZEL_AGENT_KEY="ssh-ed25519 AAAA..."
    ```
-4. In the hub add each system with its Netbird IP and port `45876`
+7. In the hub add each system:
 
-| System | Host           |
-|--------|----------------|
-| oracle | Netbird IP of oracle |
-| arc    | `100.82.10.108` |
-| asrc   | `100.82.81.157` |
-| ugreen | `100.82.4.126`  |
+| System | Host                         | Port  |
+|--------|------------------------------|-------|
+| oracle | `/beszel_socket/beszel.sock` | empty |
+| arc    | `100.82.10.108`              | 45876 |
+| asrc   | `100.82.81.157`              | 45876 |
+| ugreen | `100.82.4.126`               | 45876 |
 
 The key is the same for every agent. `update.sh` keeps it in `.env`.
 
@@ -64,7 +71,6 @@ arc and asrc use the `beszel-agent-nvidia` image with the NVIDIA runtime, so GPU
 ## Notes
 
 - Until the key is set the agent restarts in a loop, this is expected
-- The Netbird access policies must let ugreen reach port 45876 on every server
-- On oracle the host `iptables` rules may block the agent. Allow it on the VPN interface only: `sudo iptables -I INPUT -i wt0 -p tcp --dport 45876 -j ACCEPT`
-- Keep 45876 closed in the Oracle security list
-- The agent uses about 10 MB of memory, so it is safe on oracle
+- The hub reaches the other agents over Netbird, so oracle must be connected to the VPN and the Netbird access policies must let oracle reach port 45876
+- Keep 8085 closed in the security list, the UI is reached through NPM
+- The hub uses about 30 MB of memory and each agent about 10 MB

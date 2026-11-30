@@ -8,7 +8,7 @@
 | Memory      | 951 MiB, about 350 MiB used by the OS, 2 GB swap file |
 | Storage     | 50 GB (47 GiB usable)         |
 | Role        | Public gateway, VPN control   |
-| Stacks      | npm, authentik, netbird, dockge, glance, beszel-agent |
+| Stacks      | npm, authentik, netbird, dockge, glance, beszel, beszel-agent |
 | STACKS_DIR  | /opt/stacks                   |
 | Updates     | 04:00 daily, packages and stacks |
 
@@ -26,7 +26,7 @@
 | 8083 | tcp      | Authentik            | Local    |
 | 8084 | tcp      | Glance               | Local    |
 | 5001 | tcp      | Dockge               | VPN      |
-| 45876 | tcp     | Beszel agent         | VPN      |
+| 8085 | tcp      | Beszel hub           | Local    |
 
 ## Domains
 
@@ -44,6 +44,7 @@ VPN only names are records in the Netbird `robotics.lab` zone that point to the 
 | `npm.robotics.lab`      | NPM admin | 127.0.0.1:81    |
 | `docker.robotics.lab`   | Dockge  | 172.17.0.1:5001   |
 | `glance.robotics.lab`   | Glance  | 172.17.0.1:8084   |
+| `beszel.robotics.lab`   | Beszel  | 172.17.0.1:8085   |
 
 ## Setup
 

@@ -7,6 +7,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./data:/var/lib/beszel-agent
+      - ${STACKS_DIR}/beszel/socket:/beszel_socket
     environment:
       LISTEN: ${BESZEL_AGENT_LISTEN}
       KEY: ${BESZEL_AGENT_KEY}
