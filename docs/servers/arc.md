@@ -6,7 +6,7 @@
 | OS          | Ubuntu 26.04                  |
 | Role        | GPU compute                   |
 | GPU         | NVIDIA                        |
-| Stacks      | dockge                        |
+| Stacks      | dockge, beszel-agent          |
 | STACKS_DIR  | /opt/stacks                   |
 | Updates     | 04:30 daily, packages and stacks |
 | Netbird IP  | 100.82.10.108                 |
@@ -18,6 +18,7 @@
 |------|----------|---------|----------|
 | 22   | tcp      | SSH     | LAN, VPN |
 | 5001 | tcp      | Dockge  | LAN, VPN |
+| 45876 | tcp     | Beszel agent | LAN, VPN |
 
 ## Setup
 

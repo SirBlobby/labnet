@@ -8,7 +8,7 @@
 | Memory      | 951 MiB, about 350 MiB used by the OS, 2 GB swap file |
 | Storage     | 50 GB (47 GiB usable)         |
 | Role        | Public gateway, VPN control   |
-| Stacks      | npm, authentik, netbird, dockge, glance |
+| Stacks      | npm, authentik, netbird, dockge, glance, beszel-agent |
 | STACKS_DIR  | /opt/stacks                   |
 | Updates     | 04:00 daily, packages and stacks |
 
@@ -26,6 +26,7 @@
 | 8083 | tcp      | Authentik            | Local    |
 | 8084 | tcp      | Glance               | Local    |
 | 5001 | tcp      | Dockge               | VPN      |
+| 45876 | tcp     | Beszel agent         | VPN      |
 
 ## Domains
 

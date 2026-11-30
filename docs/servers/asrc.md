@@ -6,7 +6,7 @@
 | OS          | Ubuntu 24.04                  |
 | Role        | GPU compute                   |
 | GPU         | NVIDIA                        |
-| Stacks      | dockge                        |
+| Stacks      | dockge, beszel-agent          |
 | STACKS_DIR  | /opt/stacks                   |
 | Updates     | 05:00 daily, packages and stacks |
 
@@ -16,6 +16,7 @@
 |------|----------|----------|-------------------------------------|
 | 22   | tcp      | SSH      | LAN, VPN                            |
 | 5001 | tcp      | Dockge   | LAN, VPN                            |
+| 45876 | tcp     | Beszel agent | LAN, VPN                        |
 
 ## Setup
 

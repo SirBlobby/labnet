@@ -31,6 +31,7 @@ Docker publishes ports on all interfaces and bypasses `ufw`. Ports that should n
 | 25585     | tcp      | nginx-proxy-manager | 25585          | Minecraft cobbleverse Java stream to arc | Public |
 | 24454     | udp      | nginx-proxy-manager | 24454          | Minecraft cobbleverse voice chat stream to arc | Public |
 | 5001      | tcp      | dockge              | 5001           | Dockge UI                   | VPN      |
+| 45876     | tcp      | beszel-agent        | host network   | Beszel agent                | VPN      |
 
 Ports 8081 to 8084 are published on all interfaces but only used by NPM. Keep them closed in the security list.
 
@@ -40,6 +41,7 @@ Ports 8081 to 8084 are published on all interfaces but only used by NPM. Keep th
 |-----------|----------|-----------|----------------|------------|----------|
 | 22        | tcp      | host      | -              | SSH        | LAN, VPN |
 | 5001      | tcp      | dockge    | 5001           | Dockge UI  | LAN, VPN |
+| 45876     | tcp      | beszel-agent | host network | Beszel agent | LAN, VPN |
 
 ## asrc
 
@@ -47,6 +49,7 @@ Ports 8081 to 8084 are published on all interfaces but only used by NPM. Keep th
 |-----------|----------|---------------|----------------|------------|------------------------------|
 | 22        | tcp      | host          | -              | SSH        | LAN, VPN                     |
 | 5001      | tcp      | dockge        | 5001           | Dockge UI  | LAN, VPN                     |
+| 45876     | tcp      | beszel-agent  | host network   | Beszel agent | LAN, VPN                   |
 
 ## ugreen
 
@@ -59,6 +62,8 @@ Ports 8081 to 8084 are published on all interfaces but only used by NPM. Keep th
 | 6379      | tcp      | core-valkey | 6379         | Valkey     | `DATABASE_BIND_ADDRESS`, VPN |
 | 9000      | tcp      | rustfs    | 9000           | RustFS S3 API | `RUSTFS_BIND_ADDRESS`, LAN and VPN |
 | 9001      | tcp      | rustfs    | 9001           | RustFS console | `RUSTFS_BIND_ADDRESS`, LAN and VPN |
+| 8090      | tcp      | beszel    | 8090           | Beszel hub | `BESZEL_BIND_ADDRESS`, LAN and VPN |
+| 45876     | tcp      | beszel-agent | host network | Beszel agent | LAN, VPN |
 
 Bind addresses are set in `servers/ugreen/server.env`, see [VPN access](vpn-access.md).
 
@@ -107,6 +112,8 @@ Use these ranges for new stacks to avoid conflicts:
 | 5432      | Postgres (ugreen)           |
 | 6379      | Valkey (ugreen)             |
 | 9000-9001 | RustFS (ugreen)             |
+| 8090      | Beszel hub (ugreen)         |
+| 45876     | Beszel agent (every server) |
 | 8000-8999 | APIs and services behind NPM |
 | 19132     | Minecraft Bedrock, see [Minecraft](minecraft.md) |
 | 25565-25599 | Minecraft Java, see [Minecraft](minecraft.md) |

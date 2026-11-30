@@ -116,6 +116,9 @@ pages:
               - title: RustFS
                 url: http://${UGREEN_HOST}:9001
                 icon: di:rustfs
+              - title: Beszel
+                url: http://${UGREEN_HOST}:8090
+                icon: di:beszel
               - title: Dockge
                 url: http://${UGREEN_HOST}:5001
                 icon: di:dockge

@@ -23,10 +23,10 @@
 
 | Server                          | Host                     | Stacks               |
 |---------------------------------|--------------------------|----------------------|
-| [oracle](servers/oracle.md)     | Oracle Cloud (Ubuntu 26) | npm, authentik, netbird, dockge, glance |
-| [arc](servers/arc.md)           | ARC Server (Ubuntu 26)   | dockge               |
-| [asrc](servers/asrc.md)         | ASRC (Ubuntu 24)         | dockge               |
-| [ugreen](servers/ugreen.md)     | UGREEN NAS (UGOS)        | database, rustfs, immich, dockge |
+| [oracle](servers/oracle.md)     | Oracle Cloud (Ubuntu 26) | npm, authentik, netbird, dockge, glance, beszel-agent |
+| [arc](servers/arc.md)           | ARC Server (Ubuntu 26)   | dockge, beszel-agent |
+| [asrc](servers/asrc.md)         | ASRC (Ubuntu 24)         | dockge, beszel-agent |
+| [ugreen](servers/ugreen.md)     | UGREEN NAS (UGOS)        | database, rustfs, immich, beszel, beszel-agent, dockge |
 
 ## Stacks
 
@@ -40,3 +40,4 @@
 | [database](stacks/database.md)     | ugreen                   | Central Postgres and Valkey          |
 | [rustfs](stacks/rustfs.md)         | ugreen                   | S3 compatible object storage         |
 | [immich](stacks/immich.md)         | ugreen                   | Photo and video library              |
+| [beszel](stacks/beszel.md)         | hub on ugreen, agent on all | Server and container monitoring   |

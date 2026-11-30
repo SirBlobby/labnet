@@ -6,10 +6,10 @@ Server configurations and Docker stacks for the lab VPN network. An Oracle Cloud
 
 | Server | Host                     | Stacks               |
 |--------|--------------------------|----------------------|
-| oracle | Oracle Cloud (Ubuntu 26) | npm, authentik, netbird, dockge, glance |
-| arc    | ARC Server (Ubuntu 26), NVIDIA GPU | dockge     |
-| asrc   | ASRC (Ubuntu 24), NVIDIA GPU | dockge |
-| ugreen | UGREEN NAS (UGOS)        | database, rustfs, immich, dockge |
+| oracle | Oracle Cloud (Ubuntu 26) | npm, authentik, netbird, dockge, glance, beszel-agent |
+| arc    | ARC Server (Ubuntu 26), NVIDIA GPU | dockge, beszel-agent |
+| asrc   | ASRC (Ubuntu 24), NVIDIA GPU | dockge, beszel-agent |
+| ugreen | UGREEN NAS (UGOS)        | database, rustfs, immich, beszel, beszel-agent, dockge |
 
 ## Quick start
 
