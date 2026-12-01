@@ -29,14 +29,14 @@ pages:
                 icon: di:authentik
               - title: Kaneo
                 url: https://tasks.autonomousrobotics.club
-                icon: di:kaneo
+                icon: https://tasks.autonomousrobotics.club/favicon.ico
               - title: TypstDrive
                 url: https://typst.autonomousrobotics.club
-                icon: di:typst
+                icon: si:typst
               - title: Coder
                 url: http://coder.robotics.lab
                 check-url: http://${ASRC_HOST}:8005/healthz
-                icon: di:coder
+                icon: si:coder
 
           - type: monitor
             title: VPN services
@@ -48,10 +48,12 @@ pages:
                 icon: di:beszel
               - title: Immich
                 url: http://${UGREEN_HOST}:2283
-                icon: di:immich
+                icon: sh:immich
               - title: RustFS
                 url: http://${UGREEN_HOST}:9001
                 icon: di:rustfs
+                alt-status-codes:
+                  - 403
 
       - size: small
         widgets:
@@ -149,15 +151,15 @@ pages:
               - title: Kaneo
                 url: https://tasks.autonomousrobotics.club
                 check-url: http://${ASRC_HOST}:5173/api/health
-                icon: di:kaneo
+                icon: https://tasks.autonomousrobotics.club/favicon.ico
               - title: Coder
                 url: http://coder.robotics.lab
                 check-url: http://${ASRC_HOST}:8005/healthz
-                icon: di:coder
+                icon: si:coder
               - title: TypstDrive
                 url: https://typst.autonomousrobotics.club
                 check-url: http://${ASRC_HOST}:3000
-                icon: di:typst
+                icon: si:typst
               - title: Dockge
                 url: http://${ASRC_HOST}:5001
                 icon: di:dockge
@@ -172,10 +174,12 @@ pages:
             sites:
               - title: Immich
                 url: http://${UGREEN_HOST}:2283
-                icon: di:immich
+                icon: sh:immich
               - title: RustFS
                 url: http://${UGREEN_HOST}:9001
                 icon: di:rustfs
+                alt-status-codes:
+                  - 403
               - title: Dockge
                 url: http://${UGREEN_HOST}:5001
                 icon: di:dockge
