@@ -19,6 +19,9 @@ render_template_line() {
     while [[ "$line" == *__GENERATE_SECRET__* ]]; do
         line="${line/__GENERATE_SECRET__/"$(generate_secret)"}"
     done
+    while [[ "$line" == *__GENERATE_LONG_SECRET__* ]]; do
+        line="${line/__GENERATE_LONG_SECRET__/"$(generate_long_secret)"}"
+    done
     while [[ "$line" == *__GENERATE_BASE64_KEY__* ]]; do
         line="${line/__GENERATE_BASE64_KEY__/"$(generate_base64_key)"}"
     done

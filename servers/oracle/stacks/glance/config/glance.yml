@@ -111,6 +111,10 @@ pages:
                 url: http://coder.robotics.lab
                 check-url: http://${ASRC_HOST}:8005/healthz
                 icon: di:coder
+              - title: TypstDrive
+                url: https://typst.autonomousrobotics.club
+                check-url: http://${ASRC_HOST}:3000
+                icon: di:typst
               - title: Dockge
                 url: http://${ASRC_HOST}:5001
                 icon: di:dockge

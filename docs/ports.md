@@ -53,6 +53,7 @@ Ports 8081, 8082, 8084 and 8085 are published on all interfaces but only used by
 | 8083      | tcp      | authentik-server | 9000        | Authentik  | `AUTHENTIK_BIND_ADDRESS`, VPN |
 | 5173      | tcp      | kaneo         | 5173           | Kaneo      | `KANEO_BIND_ADDRESS`, VPN    |
 | 8005      | tcp      | coder         | 3000           | Coder      | `CODER_BIND_ADDRESS`, VPN    |
+| 3000      | tcp      | typstdrive    | 3000           | TypstDrive | `TYPSTDRIVE_BIND_ADDRESS`, VPN |
 | 45876     | tcp      | beszel-agent  | host network   | Beszel agent | LAN, VPN                   |
 
 ## ugreen

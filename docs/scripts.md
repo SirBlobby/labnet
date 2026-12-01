@@ -110,7 +110,8 @@ Files edited by hand in `STACKS_DIR` are overwritten on the next update, except 
 | NETBIRD_DOMAIN        | oracle, arc, asrc, ugreen | Public domain for Netbird, `netbird.autonomousrobotics.club` |
 | AUTHENTIK_DOMAIN      | asrc         | Public domain for Authentik, `auth.autonomousrobotics.club` |
 | DATABASE_HOST         | asrc         | Netbird IP of ugreen, where Kaneo and Coder find Postgres |
-| AUTHENTIK_BIND_ADDRESS, KANEO_BIND_ADDRESS, CODER_BIND_ADDRESS | asrc | Address Authentik, Kaneo and Coder are published on, the Netbird IP of asrc |
+| AUTHENTIK_BIND_ADDRESS, KANEO_BIND_ADDRESS, CODER_BIND_ADDRESS, TYPSTDRIVE_BIND_ADDRESS | asrc | Address the asrc services are published on, the Netbird IP of asrc |
+| TYPSTDRIVE_DOMAIN     | asrc         | Public domain of TypstDrive, `typst.autonomousrobotics.club` |
 | ARC_HOST, ASRC_HOST, UGREEN_HOST | oracle | Netbird IP of each server, used by the Glance pages |
 | DATABASE_BIND_ADDRESS | ugreen       | Address Postgres and Valkey are published on         |
 | RUSTFS_BIND_ADDRESS, IMMICH_BIND_ADDRESS | ugreen | Address RustFS and Immich are published on, see [VPN access](vpn-access.md) |
@@ -146,6 +147,7 @@ journalctl -u labnet-update-<name>
 |---------------------------|-----------------------------|
 | `{{KEY}}`                 | Value of KEY in server.env  |
 | `__GENERATE_SECRET__`     | Random 64 character hex     |
+| `__GENERATE_LONG_SECRET__` | Random 128 character hex   |
 | `__GENERATE_BASE64_KEY__` | Random 32 byte base64 key   |
 
 Secrets are generated once and kept in the target file.

@@ -6,7 +6,7 @@
 | OS          | Ubuntu 24.04                  |
 | Role        | GPU compute                   |
 | GPU         | NVIDIA                        |
-| Stacks      | authentik, kaneo, coder, beszel-agent, dockge |
+| Stacks      | authentik, kaneo, coder, typstdrive, beszel-agent, dockge |
 | STACKS_DIR  | /opt/stacks                   |
 | Updates     | 05:00 daily, packages and stacks |
 
@@ -19,6 +19,7 @@
 | 8083 | tcp      | Authentik | VPN, Netbird IP only               |
 | 5173 | tcp      | Kaneo    | VPN, Netbird IP only                |
 | 8005 | tcp      | Coder    | VPN, Netbird IP only                |
+| 3000 | tcp      | TypstDrive | VPN, Netbird IP only              |
 | 45876 | tcp     | Beszel agent | LAN, VPN                        |
 
 ## Setup

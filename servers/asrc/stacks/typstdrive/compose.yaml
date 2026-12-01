@@ -1,0 +1,19 @@
+services:
+  typstdrive:
+    image: ghcr.io/sirblobby/typstdrive:latest
+    container_name: typstdrive
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PUBLIC_URL=https://${TYPSTDRIVE_DOMAIN}
+      - RUST_LOG=info
+      - TRUST_PROXY_HEADERS=true
+      - OIDC_PROVIDERS=authentik
+      - OIDC_AUTHENTIK_NAME=Authentik
+      - OIDC_AUTHENTIK_ISSUER=https://auth.autonomousrobotics.club/application/o/typstdrive/
+      - OIDC_AUTHENTIK_TRUST_EMAIL=true
+    ports:
+      - ${TYPSTDRIVE_BIND_ADDRESS}:3000:3000
+    volumes:
+      - ./data:/data

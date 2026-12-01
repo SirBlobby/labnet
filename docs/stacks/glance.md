@@ -36,7 +36,7 @@ There is one page for each server, with the services hosted on it.
 | Home   | Clock, calendar, public services, admin and docs links      |
 | Oracle | CPU, memory and disk of oracle, Netbird, NPM, Dockge, Beszel |
 | ARC    | Dockge                                                      |
-| ASRC   | Authentik, Kaneo, Coder, Dockge                             |
+| ASRC   | Authentik, Kaneo, Coder, TypstDrive, Dockge                 |
 | UGREEN | Immich, RustFS, Dockge, UGOS web UI                         |
 
 ## Server addresses

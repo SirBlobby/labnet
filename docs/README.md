@@ -19,6 +19,7 @@
 | `netbird.autonomousrobotics.club` | Netbird   | oracle |
 | `auth.autonomousrobotics.club`    | Authentik | asrc, through NPM on oracle |
 | `tasks.autonomousrobotics.club`   | Kaneo     | asrc, through NPM on oracle |
+| `typst.autonomousrobotics.club`   | TypstDrive | asrc, through NPM on oracle |
 
 ## Servers
 
@@ -26,7 +27,7 @@
 |---------------------------------|--------------------------|----------------------|
 | [oracle](servers/oracle.md)     | Oracle Cloud (Ubuntu 26) | npm, netbird, dockge, glance, beszel, beszel-agent |
 | [arc](servers/arc.md)           | ARC Server (Ubuntu 26)   | dockge, beszel-agent |
-| [asrc](servers/asrc.md)         | ASRC (Ubuntu 24)         | authentik, kaneo, coder, beszel-agent, dockge |
+| [asrc](servers/asrc.md)         | ASRC (Ubuntu 24)         | authentik, kaneo, coder, typstdrive, beszel-agent, dockge |
 | [ugreen](servers/ugreen.md)     | UGREEN NAS (UGOS)        | database, rustfs, immich, beszel-agent, dockge |
 
 ## Stacks
@@ -43,4 +44,5 @@
 | [immich](stacks/immich.md)         | ugreen                   | Photo and video library              |
 | [kaneo](stacks/kaneo.md)           | asrc                     | Project and task board               |
 | [coder](stacks/coder.md)           | asrc                     | Development workspaces               |
+| [typstdrive](stacks/typstdrive.md) | asrc                     | Shared Typst document editor         |
 | [beszel](stacks/beszel.md)         | hub on oracle, agent on all | Server and container monitoring   |

@@ -29,6 +29,10 @@ generate_secret() {
     head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n'
 }
 
+generate_long_secret() {
+    head -c 64 /dev/urandom | od -An -tx1 | tr -d ' \n'
+}
+
 generate_base64_key() {
     head -c 32 /dev/urandom | base64 | tr -d '\n'
 }
