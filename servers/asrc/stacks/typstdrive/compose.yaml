@@ -13,6 +13,10 @@ services:
       - OIDC_AUTHENTIK_NAME=Authentik
       - OIDC_AUTHENTIK_ISSUER=https://auth.autonomousrobotics.club/application/o/typstdrive/
       - OIDC_AUTHENTIK_TRUST_EMAIL=true
+      - DATABASE_URL=postgres://typstdrive:${TYPSTDRIVE_DB_PASSWORD}@${DATABASE_HOST}:5432/typstdrive
+      - S3_ENDPOINT=http://${RUSTFS_HOST}:9000
+      - S3_BUCKET=typstdrive
+      - S3_REGION=us-east-1
     ports:
       - ${TYPSTDRIVE_BIND_ADDRESS}:3000:3000
     volumes:

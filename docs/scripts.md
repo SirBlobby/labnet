@@ -109,7 +109,8 @@ Files edited by hand in `STACKS_DIR` are overwritten on the next update, except 
 | INSTALL_NETBIRD_CLIENT | oracle, arc, asrc, ugreen | `true` to install the Netbird client    |
 | NETBIRD_DOMAIN        | oracle, arc, asrc, ugreen | Public domain for Netbird, `netbird.autonomousrobotics.club` |
 | AUTHENTIK_DOMAIN      | asrc         | Public domain for Authentik, `auth.autonomousrobotics.club` |
-| DATABASE_HOST         | asrc         | Netbird IP of ugreen, where Kaneo and Coder find Postgres |
+| DATABASE_HOST         | asrc         | Netbird IP of ugreen, where Kaneo, Coder and TypstDrive find Postgres |
+| RUSTFS_HOST           | asrc         | Netbird IP of ugreen, where TypstDrive stores files |
 | AUTHENTIK_BIND_ADDRESS, KANEO_BIND_ADDRESS, CODER_BIND_ADDRESS, TYPSTDRIVE_BIND_ADDRESS | asrc | Address the asrc services are published on, the Netbird IP of asrc |
 | TYPSTDRIVE_DOMAIN     | asrc         | Public domain of TypstDrive, `typst.autonomousrobotics.club` |
 | ARC_HOST, ASRC_HOST, UGREEN_HOST | oracle | Netbird IP of each server, used by the Glance pages |

@@ -8,7 +8,9 @@ TypstDrive, a shared editor for Typst documents.
 | Image       | ghcr.io/sirblobby/typstdrive:latest                |
 | Container   | typstdrive                                         |
 | Source      | `servers/asrc/stacks/typstdrive`                   |
-| Data        | `/opt/stacks/typstdrive/data`                      |
+| Database    | `typstdrive` in the central [database](database.md) on ugreen |
+| Files       | Bucket `typstdrive` in [RustFS](rustfs.md) on ugreen |
+| Cache       | `/opt/stacks/typstdrive/data` (git, preview and LaTeX caches) |
 | Secrets     | `/opt/stacks/typstdrive/.env`                      |
 | Address     | `https://typst.autonomousrobotics.club`, through NPM on oracle |
 
@@ -25,6 +27,8 @@ TypstDrive, a shared editor for Typst documents.
 | TYPSTDRIVE_DOMAIN  | `servers/asrc/server.env` | Public domain, used for `PUBLIC_URL`                 |
 | COOKIE_SECRET      | `.env`                    | 128 hex characters, keeps sign-ins across restarts and encrypts saved Zotero keys, Git tokens and 2FA secrets. Generated on the first deploy, never change it |
 | OIDC_AUTHENTIK_CLIENT_ID, OIDC_AUTHENTIK_CLIENT_SECRET | `.env` | OAuth client of the `typstdrive` application in Authentik |
+| TYPSTDRIVE_DB_PASSWORD | `.env` | Same value as `TYPSTDRIVE_DB_PASSWORD` in `/volume1/docker/stacks/database/.env` on ugreen |
+| S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY | `.env` | RustFS access key for the `typstdrive` bucket, created in the RustFS console |
 
 `compose.yaml` also sets `TRUST_PROXY_HEADERS=true`, so TypstDrive sees visitor addresses from NPM, and the Authentik provider (`OIDC_PROVIDERS=authentik`, issuer, `OIDC_AUTHENTIK_TRUST_EMAIL=true`).
 
@@ -53,4 +57,4 @@ Put the client ID and secret in `/opt/stacks/typstdrive/.env`. In TypstDrive, Si
 
 ## Backups
 
-Back up `/opt/stacks/typstdrive/data` and `.env`. The database is upgraded automatically when the image updates.
+Documents and accounts live in the `typstdrive` database and bucket on ugreen, back them up with the rest of ugreen. On asrc only `.env` matters, keep `COOKIE_SECRET`. The database is upgraded automatically when the image updates.
