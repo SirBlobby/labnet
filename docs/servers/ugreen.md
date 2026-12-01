@@ -22,6 +22,7 @@
 | 5001 | tcp      | Dockge            | all                     | LAN, VPN  |
 | 5432 | tcp      | Postgres          | `DATABASE_BIND_ADDRESS` | VPN       |
 | 6379 | tcp      | Valkey            | `DATABASE_BIND_ADDRESS` | VPN       |
+| 27017 | tcp     | MongoDB           | `DATABASE_BIND_ADDRESS` | VPN       |
 | 9000 | tcp      | RustFS S3 API     | `RUSTFS_BIND_ADDRESS`   | LAN, VPN  |
 | 9001 | tcp      | RustFS console    | `RUSTFS_BIND_ADDRESS`   | LAN, VPN  |
 | 45876 | tcp     | Beszel agent      | host                    | LAN, VPN  |
@@ -116,7 +117,7 @@ sudo bash /volume1/docker/labnet/servers/ugreen/update.sh
 
 | File                                       | Contents                         |
 |--------------------------------------------|----------------------------------|
-| `/volume1/docker/stacks/database/.env`     | Postgres, Valkey and service database passwords |
+| `/volume1/docker/stacks/database/.env`     | Postgres, Valkey, MongoDB and service database passwords |
 | `/volume1/docker/stacks/rustfs/.env`       | RustFS admin keys                |
 | `/volume1/docker/stacks/immich/.env`       | Immich database password         |
 
@@ -124,7 +125,7 @@ sudo bash /volume1/docker/labnet/servers/ugreen/update.sh
 
 | Path                                    | What                     |
 |-----------------------------------------|--------------------------|
-| `/volume1/docker/stacks/database/data`  | Central Postgres, Valkey |
+| `/volume1/docker/stacks/database/data`  | Central Postgres, Valkey, MongoDB |
 | `/volume1/docker/stacks/immich/data`    | Photos and Immich database |
 | `/volume1/docker/stacks/rustfs/data`    | Object storage           || The `.env` files above                  | Secrets                  |
 

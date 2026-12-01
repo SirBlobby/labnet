@@ -65,6 +65,7 @@ Ports 8081, 8082, 8084 and 8085 are published on all interfaces but only used by
 | 5001      | tcp      | dockge    | 5001           | Dockge UI  | LAN, VPN |
 | 5432      | tcp      | core-postgres | 5432       | Postgres   | `DATABASE_BIND_ADDRESS`, VPN |
 | 6379      | tcp      | core-valkey | 6379         | Valkey     | `DATABASE_BIND_ADDRESS`, VPN |
+| 27017     | tcp      | core-mongo | 27017         | MongoDB    | `DATABASE_BIND_ADDRESS`, VPN |
 | 9000      | tcp      | rustfs    | 9000           | RustFS S3 API | `RUSTFS_BIND_ADDRESS`, LAN and VPN |
 | 9001      | tcp      | rustfs    | 9001           | RustFS console | `RUSTFS_BIND_ADDRESS`, LAN and VPN |
 | 45876     | tcp      | beszel-agent | host network | Beszel agent | LAN, VPN |
@@ -115,6 +116,7 @@ Use these ranges for new stacks to avoid conflicts:
 | 2283      | Immich (ugreen)             |
 | 5432      | Postgres (ugreen)           |
 | 6379      | Valkey (ugreen)             |
+| 27017     | MongoDB (ugreen)            |
 | 9000-9001 | RustFS (ugreen)             |
 | 45876     | Beszel agent (arc, asrc, ugreen) |
 | 8000-8999 | APIs and services behind NPM |

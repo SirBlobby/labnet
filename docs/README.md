@@ -40,7 +40,7 @@
 | [npm](stacks/npm.md)               | oracle                   | Reverse proxy and SSL certificates   |
 | [authentik](stacks/authentik.md)   | asrc                     | Identity provider and single sign-on |
 | [glance](stacks/glance.md)         | oracle                   | Dashboard with service status and links |
-| [database](stacks/database.md)     | ugreen                   | Central Postgres and Valkey          |
+| [database](stacks/database.md)     | ugreen                   | Central Postgres, Valkey and MongoDB |
 | [rustfs](stacks/rustfs.md)         | ugreen                   | S3 compatible object storage         |
 | [immich](stacks/immich.md)         | ugreen                   | Photo and video library              |
 | [kaneo](stacks/kaneo.md)           | asrc                     | Project and task board               |
