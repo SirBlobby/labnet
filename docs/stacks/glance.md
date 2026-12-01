@@ -33,7 +33,7 @@ There is one page for each server, with the services hosted on it.
 
 | Page   | Contents                                                    |
 |--------|-------------------------------------------------------------|
-| Home   | Clock, calendar, public services, admin and docs links      |
+| Home   | Clock, calendar, public services (Netbird, Authentik, Kaneo, TypstDrive, Coder), VPN services (Beszel, Immich, RustFS), admin and docs links |
 | Oracle | CPU, memory and disk of oracle, Netbird, NPM, Dockge, Beszel |
 | ARC    | Dockge                                                      |
 | ASRC   | Authentik, Kaneo, Coder, TypstDrive, Dockge                 |
