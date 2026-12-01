@@ -64,6 +64,23 @@ The agents only accept connections from the hub that holds the matching key.
 
 The key is the same for every agent. `update.sh` keeps it in `.env`.
 
+## Login with Authentik
+
+1. In Authentik create an application `Beszel` with an OAuth2/OpenID provider, client type confidential, redirect URI `http://up.robotics.lab/api/oauth2-redirect`, grant types Authorization Code and Refresh token
+2. Open `http://up.robotics.lab/_/`, Collections, hover `users` and click the gear, Options, OAuth2, add provider OIDC:
+
+| Field         | Value                                                           |
+|---------------|-----------------------------------------------------------------|
+| Display name  | `Authentik`                                                     |
+| Client ID     | From the Authentik provider                                     |
+| Client secret | From the Authentik provider                                     |
+| Auth URL      | `https://auth.autonomousrobotics.club/application/o/authorize/` |
+| Token URL     | `https://auth.autonomousrobotics.club/application/o/token/`     |
+| User info URL | `https://auth.autonomousrobotics.club/application/o/userinfo/`  |
+| Support PKCE  | On                                                              |
+
+`USER_CREATION=true` in the hub compose file creates a Beszel user on the first Authentik login. New users are regular users, make them admins in the `users` collection. A user whose email already exists in Beszel is linked to that account. Bind a group to the Beszel application in Authentik to choose who can log in.
+
 ## GPU
 
 arc and asrc use the `beszel-agent-nvidia` image with the NVIDIA runtime, so GPU usage, memory and temperature show in the hub. It needs the NVIDIA Container Toolkit, see [GPU](../gpu.md).
