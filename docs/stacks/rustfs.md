@@ -52,6 +52,7 @@ To add a bucket later, add it to `RUSTFS_BUCKETS` in `/volume1/docker/stacks/rus
 |----------------------|-----------------------------------|
 | Stacks on ugreen     | `http://<ugreen netbird ip>:9000` or `http://<ugreen lan ip>:9000` |
 | Other servers, VPN   | `http://100.82.4.126:9000`        |
+| Internet             | `https://bucket.autonomousrobotics.club`, through NPM on oracle |
 
 Use path style addressing and region `us-east-1`. Example with the AWS CLI:
 
@@ -59,8 +60,18 @@ Use path style addressing and region `us-east-1`. Example with the AWS CLI:
 aws --endpoint-url http://100.82.4.126:9000 s3 ls
 ```
 
+## Public endpoint
+
+`bucket.autonomousrobotics.club` serves the S3 API to the internet, so apps and clients outside the VPN can use the buckets. The console (9001) stays VPN only.
+
+1. Point a DNS A record for `bucket.autonomousrobotics.club` to the oracle public IP
+2. In NPM on oracle add a proxy host `bucket.autonomousrobotics.club` to `100.82.4.126:9000`, scheme `http`, with Block Common Exploits off, SSL, Force SSL and HTTP/2
+3. Paste `/opt/stacks/npm/proxy-hosts/rustfs.conf` in the Advanced tab. It removes the upload size limit, streams uploads and downloads without buffering and allows long transfers
+
+Every request still needs an access key, buckets are private unless a bucket policy makes them public. Use path style addressing.
+
 ## Notes
 
-- Traffic is plain HTTP, it is encrypted by WireGuard when it goes over the VPN. Do not make port 9000 public without TLS
+- Traffic to port 9000 is plain HTTP, encrypted by WireGuard over the VPN and by TLS through `bucket.autonomousrobotics.club`. Do not open port 9000 itself to the internet
 - RustFS checks the disk layout on start. If it refuses to start on the NAS volume, check `docker logs rustfs`
 - Back up `./data` or replicate buckets to another target, a single disk has no redundancy beyond the NAS RAID

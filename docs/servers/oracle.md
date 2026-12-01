@@ -35,6 +35,7 @@
 | `auth.autonomousrobotics.club`    | Authentik on asrc | NPM forward to `100.82.81.157:8083` |
 | `tasks.autonomousrobotics.club`   | Kaneo on asrc | NPM forward to `100.82.81.157:5173` |
 | `typst.autonomousrobotics.club`   | TypstDrive on asrc | NPM forward to `100.82.81.157:3000` |
+| `bucket.autonomousrobotics.club`  | RustFS on ugreen | NPM forward to `100.82.4.126:9000` |
 
 New public services use `<subdomain>.autonomousrobotics.club`.
 

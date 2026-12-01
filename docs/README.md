@@ -20,6 +20,7 @@
 | `auth.autonomousrobotics.club`    | Authentik | asrc, through NPM on oracle |
 | `tasks.autonomousrobotics.club`   | Kaneo     | asrc, through NPM on oracle |
 | `typst.autonomousrobotics.club`   | TypstDrive | asrc, through NPM on oracle |
+| `bucket.autonomousrobotics.club`  | RustFS S3 API | ugreen, through NPM on oracle |
 
 ## Servers
 
