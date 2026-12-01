@@ -20,6 +20,7 @@
 | `auth.autonomousrobotics.club`    | Authentik | asrc, through NPM on oracle |
 | `tasks.autonomousrobotics.club`   | Kaneo     | asrc, through NPM on oracle |
 | `typst.autonomousrobotics.club`   | TypstDrive | asrc, through NPM on oracle |
+| `git.autonomousrobotics.club`     | Forgejo   | ugreen, through NPM on oracle |
 | `bucket.autonomousrobotics.club`  | RustFS S3 API | ugreen, through NPM on oracle |
 
 ## Servers
@@ -29,7 +30,7 @@
 | [oracle](servers/oracle.md)     | Oracle Cloud (Ubuntu 26) | npm, netbird, dockge, glance, beszel, beszel-agent |
 | [arc](servers/arc.md)           | ARC Server (Ubuntu 26)   | dockge, beszel-agent |
 | [asrc](servers/asrc.md)         | ASRC (Ubuntu 24)         | authentik, kaneo, coder, typstdrive, beszel-agent, dockge |
-| [ugreen](servers/ugreen.md)     | UGREEN NAS (UGOS)        | database, rustfs, immich, beszel-agent, dockge |
+| [ugreen](servers/ugreen.md)     | UGREEN NAS (UGOS)        | database, rustfs, immich, forgejo, beszel-agent, dockge |
 
 ## Stacks
 
@@ -46,4 +47,5 @@
 | [kaneo](stacks/kaneo.md)           | asrc                     | Project and task board               |
 | [coder](stacks/coder.md)           | asrc                     | Development workspaces               |
 | [typstdrive](stacks/typstdrive.md) | asrc                     | Shared Typst document editor         |
+| [forgejo](stacks/forgejo.md)       | ugreen                   | Git hosting                          |
 | [beszel](stacks/beszel.md)         | hub on oracle, agent on all | Server and container monitoring   |

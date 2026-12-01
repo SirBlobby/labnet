@@ -5,7 +5,7 @@
 | Host        | UGREEN DXP NAS (`DXP-ASRC`)   |
 | OS          | UGOS Pro (Debian 12)          |
 | Role        | Storage, central database, photos, object storage |
-| Stacks      | database, rustfs, immich, beszel-agent, dockge |
+| Stacks      | database, rustfs, immich, forgejo, beszel-agent, dockge |
 | STACKS_DIR  | /volume1/docker/stacks        |
 | Repository  | /volume1/docker/labnet        |
 | LAN IP      | 192.168.1.244                 |
@@ -25,6 +25,8 @@
 | 27017 | tcp     | MongoDB           | `DATABASE_BIND_ADDRESS` | VPN       |
 | 9000 | tcp      | RustFS S3 API     | `RUSTFS_BIND_ADDRESS`   | LAN, VPN  |
 | 9001 | tcp      | RustFS console    | `RUSTFS_BIND_ADDRESS`   | LAN, VPN  |
+| 3001 | tcp      | Forgejo web       | `FORGEJO_BIND_ADDRESS`  | VPN       |
+| 2222 | tcp      | Forgejo Git SSH   | `FORGEJO_BIND_ADDRESS`  | VPN       |
 | 45876 | tcp     | Beszel agent      | host                    | LAN, VPN  |
 | 9443 | tcp      | UGOS web UI       | host                    | LAN       |
 | 9999 | tcp      | UGOS web UI       | host                    | LAN       |

@@ -49,6 +49,7 @@ Central Postgres, Valkey and MongoDB for all services.
 | coder  | coder  | coder    | CODER_DB_PASSWORD   |
 | postiz | postiz | postiz   | POSTIZ_DB_PASSWORD  |
 | typstdrive | typstdrive | typstdrive | TYPSTDRIVE_DB_PASSWORD |
+| forgejo | forgejo | forgejo | FORGEJO_DB_PASSWORD |
 
 Roles and databases are created after every deploy by `hooks/after-deploy.sh`. Existing ones are kept and their passwords are synced from `.env`.
 

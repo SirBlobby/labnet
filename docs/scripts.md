@@ -113,6 +113,8 @@ Files edited by hand in `STACKS_DIR` are overwritten on the next update, except 
 | RUSTFS_HOST           | asrc         | Netbird IP of ugreen, where TypstDrive stores files |
 | AUTHENTIK_BIND_ADDRESS, KANEO_BIND_ADDRESS, CODER_BIND_ADDRESS, TYPSTDRIVE_BIND_ADDRESS | asrc | Address the asrc services are published on, the Netbird IP of asrc |
 | TYPSTDRIVE_DOMAIN     | asrc         | Public domain of TypstDrive, `typst.autonomousrobotics.club` |
+| FORGEJO_DOMAIN        | ugreen       | Public domain of Forgejo, `git.autonomousrobotics.club` |
+| FORGEJO_BIND_ADDRESS  | ugreen       | Netbird IP of ugreen, Forgejo web (3001) and Git SSH (2222) are published there |
 | ARC_HOST, ASRC_HOST, UGREEN_HOST | oracle | Netbird IP of each server, used by the Glance pages |
 | DATABASE_BIND_ADDRESS | ugreen       | Address Postgres and Valkey are published on         |
 | RUSTFS_BIND_ADDRESS, IMMICH_BIND_ADDRESS | ugreen | Address RustFS and Immich are published on, see [VPN access](vpn-access.md) |

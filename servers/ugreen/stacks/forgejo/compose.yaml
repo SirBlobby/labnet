@@ -1,0 +1,73 @@
+services:
+  forgejo:
+    image: codeberg.org/forgejo/forgejo:15
+    container_name: forgejo
+    restart: unless-stopped
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - FORGEJO__database__DB_TYPE=postgres
+      - FORGEJO__database__HOST=core-postgres:5432
+      - FORGEJO__database__NAME=forgejo
+      - FORGEJO__database__USER=forgejo
+      - FORGEJO__database__PASSWD=${FORGEJO_DB_PASSWORD}
+      - FORGEJO__server__DOMAIN=${FORGEJO_DOMAIN}
+      - FORGEJO__server__ROOT_URL=https://${FORGEJO_DOMAIN}/
+      - FORGEJO__server__HTTP_PORT=3000
+      - FORGEJO__server__SSH_DOMAIN=${FORGEJO_BIND_ADDRESS}
+      - FORGEJO__server__SSH_PORT=2222
+      - FORGEJO__server__SSH_LISTEN_PORT=22
+      - FORGEJO__server__LFS_START_SERVER=true
+      - FORGEJO__security__INSTALL_LOCK=true
+      - FORGEJO__security__SECRET_KEY=${FORGEJO_SECRET_KEY}
+      - FORGEJO__security__INTERNAL_TOKEN=${FORGEJO_INTERNAL_TOKEN}
+      - FORGEJO__storage__STORAGE_TYPE=minio
+      - FORGEJO__storage__MINIO_ENDPOINT=${FORGEJO_BIND_ADDRESS}:9000
+      - FORGEJO__storage__MINIO_ACCESS_KEY_ID=${S3_ACCESS_KEY_ID}
+      - FORGEJO__storage__MINIO_SECRET_ACCESS_KEY=${S3_SECRET_ACCESS_KEY}
+      - FORGEJO__storage__MINIO_BUCKET=forgejo
+      - FORGEJO__storage__MINIO_LOCATION=us-east-1
+      - FORGEJO__storage__MINIO_USE_SSL=false
+      - FORGEJO__service__DISABLE_REGISTRATION=false
+      - FORGEJO__service__ALLOW_ONLY_EXTERNAL_REGISTRATION=true
+      - FORGEJO__service__SHOW_REGISTRATION_BUTTON=false
+      - FORGEJO__service__DEFAULT_KEEP_EMAIL_PRIVATE=true
+      - FORGEJO__openid__ENABLE_OPENID_SIGNIN=false
+      - FORGEJO__openid__ENABLE_OPENID_SIGNUP=false
+      - FORGEJO__oauth2_client__ENABLE_AUTO_REGISTRATION=true
+      - FORGEJO__oauth2_client__USERNAME=nickname
+      - FORGEJO__oauth2_client__ACCOUNT_LINKING=auto
+      - FORGEJO__oauth2_client__UPDATE_AVATAR=true
+      - FORGEJO__mailer__ENABLED=${SMTP_ENABLED:-false}
+      - FORGEJO__mailer__PROTOCOL=smtp+starttls
+      - FORGEJO__mailer__SMTP_ADDR=smtp.gmail.com
+      - FORGEJO__mailer__SMTP_PORT=587
+      - FORGEJO__mailer__USER=${SMTP_USERNAME:-}
+      - FORGEJO__mailer__PASSWD=${SMTP_PASSWORD:-}
+      - FORGEJO__mailer__FROM=${SMTP_FROM:-}
+      - FORGEJO__actions__ENABLED=false
+      - AUTHENTIK_CLIENT_ID=${AUTHENTIK_CLIENT_ID:-}
+      - AUTHENTIK_CLIENT_SECRET=${AUTHENTIK_CLIENT_SECRET:-}
+      - AUTHENTIK_DISCOVERY_URL=https://auth.autonomousrobotics.club/application/o/forgejo/.well-known/openid-configuration
+    ports:
+      - ${FORGEJO_BIND_ADDRESS}:3001:3000
+      - ${FORGEJO_BIND_ADDRESS}:2222:22
+    volumes:
+      - ./data:/data
+      - /etc/localtime:/etc/localtime:ro
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - --spider
+        - http://127.0.0.1:3000/api/healthz
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    networks:
+      - core-data
+networks:
+  core-data:
+    external: true

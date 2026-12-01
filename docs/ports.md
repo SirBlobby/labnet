@@ -68,6 +68,8 @@ Ports 8081, 8082, 8084 and 8085 are published on all interfaces but only used by
 | 27017     | tcp      | core-mongo | 27017         | MongoDB    | `DATABASE_BIND_ADDRESS`, VPN |
 | 9000      | tcp      | rustfs    | 9000           | RustFS S3 API | `RUSTFS_BIND_ADDRESS`, LAN and VPN |
 | 9001      | tcp      | rustfs    | 9001           | RustFS console | `RUSTFS_BIND_ADDRESS`, LAN and VPN |
+| 3001      | tcp      | forgejo   | 3000           | Forgejo web | `FORGEJO_BIND_ADDRESS`, VPN |
+| 2222      | tcp      | forgejo   | 22             | Forgejo Git SSH | `FORGEJO_BIND_ADDRESS`, VPN |
 | 45876     | tcp      | beszel-agent | host network | Beszel agent | LAN, VPN |
 
 Bind addresses are set in `servers/ugreen/server.env`, see [VPN access](vpn-access.md).

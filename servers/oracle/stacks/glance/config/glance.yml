@@ -37,6 +37,9 @@ pages:
                 url: http://coder.robotics.lab
                 check-url: http://${ASRC_HOST}:8005/healthz
                 icon: si:coder
+              - title: Forgejo
+                url: https://git.autonomousrobotics.club
+                icon: di:forgejo
 
           - type: monitor
             title: VPN services
@@ -89,6 +92,8 @@ pages:
                     url: https://sirblobby.github.io/TypstDrive/
                   - title: Typst
                     url: https://typst.app/docs
+                  - title: Forgejo
+                    url: https://forgejo.org/docs/latest/
                   - title: Glance
                     url: https://github.com/glanceapp/glance
 
@@ -180,6 +185,10 @@ pages:
                 icon: di:rustfs
                 alt-status-codes:
                   - 403
+              - title: Forgejo
+                url: https://git.autonomousrobotics.club
+                check-url: http://${UGREEN_HOST}:3001/api/healthz
+                icon: di:forgejo
               - title: Dockge
                 url: http://${UGREEN_HOST}:5001
                 icon: di:dockge
