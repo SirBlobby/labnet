@@ -57,7 +57,7 @@ sudo bash ~/labnet/servers/<name>/update.sh
 
 Steps:
 
-1. `git pull --ff-only` on the repo as the user who owns it (continues with current files if it fails)
+1. `git pull --ff-only` on the repo as the user who owns it (continues with current files if it fails), then starts the pulled `update.sh` again so script changes apply in the same run
 2. Upgrades system packages when `UPDATE_PACKAGES=true`, warns if a reboot is required
 3. Creates any missing networks
 4. Deploys every stack in `STACKS`, pulling new images
