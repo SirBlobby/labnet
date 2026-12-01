@@ -36,7 +36,7 @@ The root `install.sh` runs `servers/<name>/install.sh`, which can also be run di
 
 Steps:
 
-1. Creates `/swapfile` when `SWAP_SIZE_MB` is set and no swap is active
+1. Creates `/swapfile` when `SWAP_SIZE_MB` is set and no swap is active, and sets up zram with `systemd-zram-generator` when `ZRAM_SIZE_MB` is set
 2. Upgrades system packages when `UPDATE_PACKAGES=true`
 3. Installs Docker if missing (get.docker.com, falls back to apt) and writes `/etc/docker/daemon.json` with log limits when `DOCKER_LOG_MAX_SIZE` is set and the file is missing
 4. Installs the NVIDIA Container Toolkit when `GPU_VENDOR=nvidia`
@@ -58,10 +58,11 @@ sudo bash ~/labnet/servers/<name>/update.sh
 Steps:
 
 1. `git pull --ff-only` on the repo as the user who owns it (continues with current files if it fails), then starts the pulled `update.sh` again so script changes apply in the same run
-2. Upgrades system packages when `UPDATE_PACKAGES=true`, warns if a reboot is required
-3. Creates any missing networks
-4. Deploys every stack in `STACKS`, pulling new images
-5. Removes unused images
+2. Sets up zram when `ZRAM_SIZE_MB` is set and the config changed
+3. Upgrades system packages when `UPDATE_PACKAGES=true`, warns if a reboot is required
+4. Creates any missing networks
+5. Deploys every stack in `STACKS`, pulling new images
+6. Removes unused images
 
 Updates never reboot the server.
 
@@ -103,6 +104,7 @@ Files edited by hand in `STACKS_DIR` are overwritten on the next update, except 
 | UPDATE_PACKAGES       | all          | `true` to upgrade apt packages                       |
 | GPU_VENDOR            | arc, asrc    | `nvidia` to set up GPU containers                    |
 | SWAP_SIZE_MB          | oracle       | Size of the swap file in MB, empty skips it          |
+| ZRAM_SIZE_MB          | oracle       | Size of compressed swap in memory in MB, used before the swap file, empty skips it |
 | DOCKER_LOG_MAX_SIZE   | oracle, arc, asrc | Max size of one container log file, 3 files are kept |
 | INSTALL_NETBIRD_CLIENT | oracle, arc, asrc, ugreen | `true` to install the Netbird client    |
 | NETBIRD_DOMAIN        | oracle, arc, asrc, ugreen | Public domain for Netbird, `netbird.autonomousrobotics.club` |

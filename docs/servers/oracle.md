@@ -5,7 +5,7 @@
 | Host        | Oracle Cloud Free VPS         |
 | OS          | Ubuntu 26.04                  |
 | CPU         | 2 cores, AMD EPYC             |
-| Memory      | 951 MiB, about 350 MiB used by the OS, 2 GB swap file |
+| Memory      | 951 MiB, about 350 MiB used by the OS, 512 MB zram, 2 GB swap file |
 | Storage     | 50 GB (47 GiB usable)         |
 | Role        | Public gateway, VPN control   |
 | Stacks      | npm, authentik, netbird, dockge, glance, beszel, beszel-agent |

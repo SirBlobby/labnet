@@ -52,15 +52,26 @@ Blueprints are applied when the worker starts and again every hour. On the very 
 
 ## Memory
 
-oracle has 951 MiB of memory and the OS uses about 350 MiB. The stack has no memory limits, with limits upgrade migrations were pushed into swap and took far too long. It runs one web worker (`AUTHENTIK_WEB__WORKERS=1`) and one worker thread (`AUTHENTIK_WORKER__THREADS=1`). With the default of two web workers both start from swap, take longer than the gunicorn timeout and are killed in a loop.
+oracle has 951 MiB of memory and the OS uses about 350 MiB. The stack has no memory limits, with limits upgrade migrations were pushed into swap and took far too long. Instead it is tuned to use less memory:
 
-NPM, Netbird and Dockge together use under 100 MB when idle.
+| Setting | Container | Effect |
+|---------|-----------|--------|
+| `AUTHENTIK_WEB__WORKERS=1` | server | One web worker. With the default of two, both start from swap, take longer than the gunicorn timeout and are killed in a loop |
+| `AUTHENTIK_WORKER__THREADS=1` | worker | One task thread |
+| `AUTHENTIK_OUTPOSTS__DISABLE_EMBEDDED_OUTPOST=true` | server, worker | No embedded outpost. It is only needed for proxy, LDAP and RADIUS providers. Remove the setting to use them |
+| `AUTHENTIK_EVENTS__CONTEXT_PROCESSORS__GEOIP` and `__ASN` set to a missing file | server, worker | GeoIP databases are not loaded, events have no location |
+| `AUTHENTIK_LOG_LEVEL=warning` | server, worker | Less logging |
+| `shared_buffers=32MB`, `max_connections=30`, `work_mem=2MB` | postgres | Caps the memory Postgres can use |
+
+oracle also has `ZRAM_SIZE_MB=512`, compressed swap in memory that is used before the swap file, see [scripts](../scripts.md).
+
+NPM and Netbird together use under 60 MB when idle. Dockge is only started when needed, see [dockge](dockge.md#dockge-on-oracle).
 
 Authentik recommends 2 GB of memory. Here it runs partly from the 2 GB swap file, so the first start, upgrades and logins are slow. Check usage with `docker stats` and `free -m`. Without limits, a memory spike in Authentik can push NPM and Netbird into swap or trigger the kernel OOM killer.
 
 ## NPM proxy host
 
-Create a proxy host for `AUTHENTIK_DOMAIN` with SSL, HTTP/2 and websockets enabled. Paste `/opt/stacks/npm/proxy-hosts/authentik.conf` in the Advanced tab, see [npm](npm.md).
+Create a proxy host for `AUTHENTIK_DOMAIN` with SSL, HTTP/2 and websockets enabled. Paste `/opt/stacks/npm/proxy-hosts/authentik.conf` in the Advanced tab, see [npm](npm.md). It raises the proxy timeout to 180 seconds, so slow pages load instead of returning 504. Paste it again when the file changes.
 
 | Location | Forward to        | Scheme |
 |----------|-------------------|--------|

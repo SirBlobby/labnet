@@ -18,6 +18,7 @@ install_server() {
     load_server_env "$1"
     require_command git
     ensure_swap
+    ensure_zram
     update_system_packages
     ensure_docker
     ensure_gpu_support
@@ -76,6 +77,7 @@ update_server() {
         return 0
     fi
 
+    ensure_zram
     update_system_packages
     ensure_docker_waits_for_netbird
     ensure_networks
