@@ -25,14 +25,14 @@
 |---------------------------------|--------------------------|----------------------|
 | [oracle](servers/oracle.md)     | Oracle Cloud (Ubuntu 26) | npm, netbird, dockge, glance, beszel, beszel-agent |
 | [arc](servers/arc.md)           | ARC Server (Ubuntu 26)   | dockge, beszel-agent |
-| [asrc](servers/asrc.md)         | ASRC (Ubuntu 24)         | authentik, dockge, beszel-agent |
+| [asrc](servers/asrc.md)         | ASRC (Ubuntu 24)         | authentik, beszel-agent |
 | [ugreen](servers/ugreen.md)     | UGREEN NAS (UGOS)        | database, rustfs, immich, beszel-agent, dockge |
 
 ## Stacks
 
 | Stack                              | Servers                  | Purpose                              |
 |------------------------------------|--------------------------|--------------------------------------|
-| [dockge](stacks/dockge.md)         | all                      | Web UI for managing compose stacks   |
+| [dockge](stacks/dockge.md)         | oracle, arc, ugreen      | Web UI for managing compose stacks   |
 | [netbird](stacks/netbird.md)       | oracle                   | VPN management, signal, relay, STUN  |
 | [npm](stacks/npm.md)               | oracle                   | Reverse proxy and SSL certificates   |
 | [authentik](stacks/authentik.md)   | asrc                     | Identity provider and single sign-on |
