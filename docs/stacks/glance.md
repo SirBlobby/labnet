@@ -34,9 +34,9 @@ There is one page for each server, with the services hosted on it.
 | Page   | Contents                                                    |
 |--------|-------------------------------------------------------------|
 | Home   | Clock, calendar, public services, admin and docs links      |
-| Oracle | CPU, memory and disk of oracle, Netbird, Authentik, NPM, Dockge, Beszel |
+| Oracle | CPU, memory and disk of oracle, Netbird, NPM, Dockge, Beszel |
 | ARC    | Dockge                                                      |
-| ASRC   | Dockge                                                      |
+| ASRC   | Authentik, Dockge                                           |
 | UGREEN | Immich, RustFS, Dockge, UGOS web UI                         |
 
 ## Server addresses

@@ -17,15 +17,15 @@
 | Domain                            | Service   | Server |
 |-----------------------------------|-----------|--------|
 | `netbird.autonomousrobotics.club` | Netbird   | oracle |
-| `auth.autonomousrobotics.club`    | Authentik | oracle |
+| `auth.autonomousrobotics.club`    | Authentik | asrc, through NPM on oracle |
 
 ## Servers
 
 | Server                          | Host                     | Stacks               |
 |---------------------------------|--------------------------|----------------------|
-| [oracle](servers/oracle.md)     | Oracle Cloud (Ubuntu 26) | npm, authentik, netbird, dockge, glance, beszel, beszel-agent |
+| [oracle](servers/oracle.md)     | Oracle Cloud (Ubuntu 26) | npm, netbird, dockge, glance, beszel, beszel-agent |
 | [arc](servers/arc.md)           | ARC Server (Ubuntu 26)   | dockge, beszel-agent |
-| [asrc](servers/asrc.md)         | ASRC (Ubuntu 24)         | dockge, beszel-agent |
+| [asrc](servers/asrc.md)         | ASRC (Ubuntu 24)         | authentik, dockge, beszel-agent |
 | [ugreen](servers/ugreen.md)     | UGREEN NAS (UGOS)        | database, rustfs, immich, beszel-agent, dockge |
 
 ## Stacks
@@ -35,7 +35,7 @@
 | [dockge](stacks/dockge.md)         | all                      | Web UI for managing compose stacks   |
 | [netbird](stacks/netbird.md)       | oracle                   | VPN management, signal, relay, STUN  |
 | [npm](stacks/npm.md)               | oracle                   | Reverse proxy and SSL certificates   |
-| [authentik](stacks/authentik.md)   | oracle                   | Identity provider and single sign-on |
+| [authentik](stacks/authentik.md)   | asrc                     | Identity provider and single sign-on |
 | [glance](stacks/glance.md)         | oracle                   | Dashboard with service status and links |
 | [database](stacks/database.md)     | ugreen                   | Central Postgres and Valkey          |
 | [rustfs](stacks/rustfs.md)         | ugreen                   | S3 compatible object storage         |

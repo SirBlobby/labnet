@@ -68,10 +68,10 @@ Netbird keeps its built-in login and Authentik is added as an extra identity pro
 | Type          | Generic OIDC                                            |
 | Name          | Authentik                                               |
 | Client ID     | `netbird`                                               |
-| Client Secret | `NETBIRD_OIDC_CLIENT_SECRET` from `/opt/stacks/authentik/.env` |
+| Client Secret | `NETBIRD_OIDC_CLIENT_SECRET` from `/opt/stacks/authentik/.env` on asrc |
 | Issuer        | `https://<AUTHENTIK_DOMAIN>/application/o/netbird/`     |
 
-3. Check that the Redirect URL shown by Netbird is `https://<NETBIRD_DOMAIN>/oauth2/callback`. If it is different, change it in `servers/oracle/stacks/authentik/blueprints/netbird.yaml`
+3. Check that the Redirect URL shown by Netbird is `https://<NETBIRD_DOMAIN>/oauth2/callback`. If it is different, change it in `servers/asrc/stacks/authentik/blueprints/netbird.yaml`
 4. Click Add Provider
 5. Log out, the login page now has an Authentik button
 

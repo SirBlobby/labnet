@@ -108,11 +108,12 @@ Files edited by hand in `STACKS_DIR` are overwritten on the next update, except 
 | DOCKER_LOG_MAX_SIZE   | oracle, arc, asrc | Max size of one container log file, 3 files are kept |
 | INSTALL_NETBIRD_CLIENT | oracle, arc, asrc, ugreen | `true` to install the Netbird client    |
 | NETBIRD_DOMAIN        | oracle, arc, asrc, ugreen | Public domain for Netbird, `netbird.autonomousrobotics.club` |
-| AUTHENTIK_DOMAIN      | oracle       | Public domain for Authentik, `auth.autonomousrobotics.club` |
+| AUTHENTIK_DOMAIN      | asrc         | Public domain for Authentik, `auth.autonomousrobotics.club` |
+| AUTHENTIK_BIND_ADDRESS | asrc        | Address Authentik is published on, the Netbird IP of asrc |
 | ARC_HOST, ASRC_HOST, UGREEN_HOST | oracle | Netbird IP of each server, used by the Glance pages |
 | DATABASE_BIND_ADDRESS | ugreen       | Address Postgres and Valkey are published on         |
 | RUSTFS_BIND_ADDRESS, IMMICH_BIND_ADDRESS | ugreen | Address RustFS and Immich are published on, see [VPN access](vpn-access.md) |
-| WAIT_FOR_NETBIRD      | ugreen       | `true` to make Docker wait for Netbird at boot       |
+| WAIT_FOR_NETBIRD      | asrc, ugreen | `true` to make Docker wait for Netbird at boot       |
 
 Every key is written to each stack `.env` and can be used in templates as `{{KEY}}`.
 

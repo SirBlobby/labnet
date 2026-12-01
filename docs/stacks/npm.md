@@ -37,7 +37,7 @@ Nginx Proxy Manager, the public reverse proxy for all services.
 | Domain               | Forward to                 | Notes                     |
 |----------------------|----------------------------|---------------------------|
 | `NETBIRD_DOMAIN`     | 172.17.0.1:8082            | Advanced config from `proxy-hosts/netbird.conf` |
-| `AUTHENTIK_DOMAIN`   | 172.17.0.1:8083            | Advanced config from `proxy-hosts/authentik.conf` |
+| `AUTHENTIK_DOMAIN`   | 100.82.81.157:8083         | Advanced config from `proxy-hosts/authentik.conf` |
 | `npm.robotics.lab`   | 127.0.0.1:81               | VPN only, access list `vpn-only` |
 | `docker.robotics.lab` | 172.17.0.1:5001           | VPN only, websockets on   |
 | `glance.robotics.lab` | 172.17.0.1:8084           | VPN only, see [glance](glance.md) |
