@@ -32,6 +32,7 @@ Kaneo project and task board for the lab.
 | AUTH_SECRET             | Session secret, generated on the first deploy        |
 | S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY | Keys for the `kaneo-uploads` bucket   |
 | AUTHENTIK_CLIENT_ID, AUTHENTIK_CLIENT_SECRET | OAuth client of the `kaneo` application in Authentik |
+| SMTP_USER, SMTP_PASSWORD, SMTP_FROM | Email through Gmail (`smtp.gmail.com:587`), a Gmail address and app password |
 
 Optional settings with defaults in `compose.yaml`: `KANEO_CLIENT_URL`, `S3_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `AUTHENTIK_DISCOVERY_URL`, the `GITHUB_*` and `SMTP_*` keys and `DISABLE_EMAIL_OTP_SIGN_IN`. Add them to `/opt/stacks/kaneo/.env` to change them.
 

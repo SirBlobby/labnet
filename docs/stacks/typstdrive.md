@@ -29,6 +29,7 @@ TypstDrive, a shared editor for Typst documents.
 | OIDC_AUTHENTIK_CLIENT_ID, OIDC_AUTHENTIK_CLIENT_SECRET | `.env` | OAuth client of the `typstdrive` application in Authentik |
 | TYPSTDRIVE_DB_PASSWORD | `.env` | Same value as `TYPSTDRIVE_DB_PASSWORD` in `/volume1/docker/stacks/database/.env` on ugreen |
 | S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY | `.env` | RustFS access key for the `typstdrive` bucket, created in the RustFS console |
+| SMTP_PROVIDER, SMTP_USERNAME, SMTP_PASSWORD, SMTP_FROM | `.env` | Email, `google` with a Gmail address and app password |
 
 `compose.yaml` also sets `TRUST_PROXY_HEADERS=true`, so TypstDrive sees visitor addresses from NPM, and the Authentik provider (`OIDC_PROVIDERS=authentik`, issuer, `OIDC_AUTHENTIK_TRUST_EMAIL=true`).
 

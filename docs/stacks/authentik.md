@@ -37,6 +37,7 @@ Authentik identity provider for single sign-on across lab services.
 | AUTHENTIK_POSTGRESQL__PASSWORD  | Password for the `authentik` Postgres role          |
 | AUTHENTIK_BOOTSTRAP_PASSWORD    | Password for `akadmin`, only read on the first start |
 | NETBIRD_OIDC_CLIENT_SECRET      | Client secret of the Netbird provider               |
+| AUTHENTIK_EMAIL__*              | Email for password resets and invitations, Gmail on port 587 with TLS, set USERNAME, PASSWORD (app password) and FROM |
 
 Secrets are generated on the first deploy and kept in `.env`.
 
