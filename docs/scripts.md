@@ -109,7 +109,8 @@ Files edited by hand in `STACKS_DIR` are overwritten on the next update, except 
 | INSTALL_NETBIRD_CLIENT | oracle, arc, asrc, ugreen | `true` to install the Netbird client    |
 | NETBIRD_DOMAIN        | oracle, arc, asrc, ugreen | Public domain for Netbird, `netbird.autonomousrobotics.club` |
 | AUTHENTIK_DOMAIN      | asrc         | Public domain for Authentik, `auth.autonomousrobotics.club` |
-| AUTHENTIK_BIND_ADDRESS | asrc        | Address Authentik is published on, the Netbird IP of asrc |
+| DATABASE_HOST         | asrc         | Netbird IP of ugreen, where Kaneo and Coder find Postgres |
+| AUTHENTIK_BIND_ADDRESS, KANEO_BIND_ADDRESS, CODER_BIND_ADDRESS | asrc | Address Authentik, Kaneo and Coder are published on, the Netbird IP of asrc |
 | ARC_HOST, ASRC_HOST, UGREEN_HOST | oracle | Netbird IP of each server, used by the Glance pages |
 | DATABASE_BIND_ADDRESS | ugreen       | Address Postgres and Valkey are published on         |
 | RUSTFS_BIND_ADDRESS, IMMICH_BIND_ADDRESS | ugreen | Address RustFS and Immich are published on, see [VPN access](vpn-access.md) |

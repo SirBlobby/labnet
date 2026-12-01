@@ -42,6 +42,8 @@ Nginx Proxy Manager, the public reverse proxy for all services.
 | `docker.robotics.lab` | 172.17.0.1:5001           | VPN only, websockets on   |
 | `glance.robotics.lab` | 172.17.0.1:8084           | VPN only, see [glance](glance.md) |
 | `up.robotics.lab` | 172.17.0.1:8085           | VPN only, websockets on, see [beszel](beszel.md) |
+| `tasks.autonomousrobotics.club` | 100.82.81.157:5173 | Kaneo on asrc, websockets on, see [kaneo](kaneo.md) |
+| `coder.robotics.lab` | 100.82.81.157:8005        | Coder on asrc, VPN only, websockets on, see [coder](coder.md) |
 | `d1.robotics.lab`     | 100.82.10.108:5001        | Dockge on arc, VPN only, websockets on |
 | Lab services         | `<server netbird ip>:<port>` | Requires Netbird client on oracle |
 

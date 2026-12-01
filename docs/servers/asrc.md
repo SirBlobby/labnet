@@ -6,7 +6,7 @@
 | OS          | Ubuntu 24.04                  |
 | Role        | GPU compute                   |
 | GPU         | NVIDIA                        |
-| Stacks      | authentik, beszel-agent       |
+| Stacks      | authentik, kaneo, coder, beszel-agent, dockge |
 | STACKS_DIR  | /opt/stacks                   |
 | Updates     | 05:00 daily, packages and stacks |
 
@@ -15,8 +15,10 @@
 | Port | Protocol | Service  | Exposure                            |
 |------|----------|----------|-------------------------------------|
 | 22   | tcp      | SSH      | LAN, VPN                            |
-| 5001 | tcp      | Dockge of the lablab stacks, not managed by labnet | LAN, VPN |
+| 5001 | tcp      | Dockge   | LAN, VPN                            |
 | 8083 | tcp      | Authentik | VPN, Netbird IP only               |
+| 5173 | tcp      | Kaneo    | VPN, Netbird IP only                |
+| 8005 | tcp      | Coder    | VPN, Netbird IP only                |
 | 45876 | tcp     | Beszel agent | LAN, VPN                        |
 
 ## Setup
@@ -30,6 +32,8 @@ The install script sets up Docker, the NVIDIA Container Toolkit, the Netbird cli
 
 ## Notes
 
-- asrc also runs the lablab stacks in `~/stacks` with their own Dockge on port 5001. Labnet does not deploy Dockge here and never touches `~/stacks`, its stacks live in `/opt/stacks`
+- Kaneo and Coder use the central database on ugreen over the VPN (`DATABASE_HOST`), see [database](../stacks/database.md). Authentik keeps its own Postgres
+- Coder runs here and uses the `coder` database on ugreen, see [coder](../stacks/coder.md)
+- Kaneo runs here and uses the `kaneo` database on ugreen, see [kaneo](../stacks/kaneo.md)
 - Authentik runs here with its own Postgres, see [authentik](../stacks/authentik.md). Docker waits for Netbird at boot (`WAIT_FOR_NETBIRD=true`) because Authentik is bound to the Netbird IP
 - The central database moved to ugreen, connect to it over the VPN, see [database](../stacks/database.md)

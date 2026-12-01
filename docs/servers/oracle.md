@@ -33,6 +33,7 @@
 |-----------------------------------|-----------|--------------------|
 | `netbird.autonomousrobotics.club` | Netbird   | `NETBIRD_DOMAIN`   |
 | `auth.autonomousrobotics.club`    | Authentik on asrc | NPM forward to `100.82.81.157:8083` |
+| `tasks.autonomousrobotics.club`   | Kaneo on asrc | NPM forward to `100.82.81.157:5173` |
 
 New public services use `<subdomain>.autonomousrobotics.club`.
 
@@ -44,6 +45,7 @@ VPN only names are records in the Netbird `robotics.lab` zone that point to the 
 | `docker.robotics.lab`   | Dockge  | 172.17.0.1:5001   |
 | `glance.robotics.lab`   | Glance  | 172.17.0.1:8084   |
 | `up.robotics.lab`   | Beszel  | 172.17.0.1:8085   |
+| `coder.robotics.lab` | Coder on asrc | 100.82.81.157:8005 |
 
 ## Setup
 

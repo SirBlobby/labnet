@@ -49,8 +49,10 @@ Ports 8081, 8082, 8084 and 8085 are published on all interfaces but only used by
 | Host port | Protocol | Container     | Container port | Service    | Exposure                     |
 |-----------|----------|---------------|----------------|------------|------------------------------|
 | 22        | tcp      | host          | -              | SSH        | LAN, VPN                     |
-| 5001      | tcp      | dockge        | 5001           | Dockge of the lablab stacks, not labnet | LAN, VPN |
+| 5001      | tcp      | dockge        | 5001           | Dockge UI  | LAN, VPN                     |
 | 8083      | tcp      | authentik-server | 9000        | Authentik  | `AUTHENTIK_BIND_ADDRESS`, VPN |
+| 5173      | tcp      | kaneo         | 5173           | Kaneo      | `KANEO_BIND_ADDRESS`, VPN    |
+| 8005      | tcp      | coder         | 3000           | Coder      | `CODER_BIND_ADDRESS`, VPN    |
 | 45876     | tcp      | beszel-agent  | host network   | Beszel agent | LAN, VPN                   |
 
 ## ugreen

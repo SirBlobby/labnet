@@ -4,7 +4,7 @@ Web UI for managing Docker compose stacks.
 
 | Item        | Value                                  |
 |-------------|----------------------------------------|
-| Servers     | oracle, arc, ugreen                    |
+| Servers     | oracle, arc, asrc, ugreen              |
 | Image       | louislam/dockge:latest                 |
 | Container   | dockge                                 |
 | Source      | `servers/<name>/stacks/dockge`         |

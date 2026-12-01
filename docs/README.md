@@ -18,6 +18,7 @@
 |-----------------------------------|-----------|--------|
 | `netbird.autonomousrobotics.club` | Netbird   | oracle |
 | `auth.autonomousrobotics.club`    | Authentik | asrc, through NPM on oracle |
+| `tasks.autonomousrobotics.club`   | Kaneo     | asrc, through NPM on oracle |
 
 ## Servers
 
@@ -25,14 +26,14 @@
 |---------------------------------|--------------------------|----------------------|
 | [oracle](servers/oracle.md)     | Oracle Cloud (Ubuntu 26) | npm, netbird, dockge, glance, beszel, beszel-agent |
 | [arc](servers/arc.md)           | ARC Server (Ubuntu 26)   | dockge, beszel-agent |
-| [asrc](servers/asrc.md)         | ASRC (Ubuntu 24)         | authentik, beszel-agent |
+| [asrc](servers/asrc.md)         | ASRC (Ubuntu 24)         | authentik, kaneo, coder, beszel-agent, dockge |
 | [ugreen](servers/ugreen.md)     | UGREEN NAS (UGOS)        | database, rustfs, immich, beszel-agent, dockge |
 
 ## Stacks
 
 | Stack                              | Servers                  | Purpose                              |
 |------------------------------------|--------------------------|--------------------------------------|
-| [dockge](stacks/dockge.md)         | oracle, arc, ugreen      | Web UI for managing compose stacks   |
+| [dockge](stacks/dockge.md)         | all                      | Web UI for managing compose stacks   |
 | [netbird](stacks/netbird.md)       | oracle                   | VPN management, signal, relay, STUN  |
 | [npm](stacks/npm.md)               | oracle                   | Reverse proxy and SSL certificates   |
 | [authentik](stacks/authentik.md)   | asrc                     | Identity provider and single sign-on |
@@ -40,4 +41,6 @@
 | [database](stacks/database.md)     | ugreen                   | Central Postgres and Valkey          |
 | [rustfs](stacks/rustfs.md)         | ugreen                   | S3 compatible object storage         |
 | [immich](stacks/immich.md)         | ugreen                   | Photo and video library              |
+| [kaneo](stacks/kaneo.md)           | asrc                     | Project and task board               |
+| [coder](stacks/coder.md)           | asrc                     | Development workspaces               |
 | [beszel](stacks/beszel.md)         | hub on oracle, agent on all | Server and container monitoring   |

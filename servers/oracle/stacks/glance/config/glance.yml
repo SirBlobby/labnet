@@ -103,6 +103,14 @@ pages:
                 url: https://auth.autonomousrobotics.club
                 check-url: http://${ASRC_HOST}:8083/-/health/live/
                 icon: di:authentik
+              - title: Kaneo
+                url: https://tasks.autonomousrobotics.club
+                check-url: http://${ASRC_HOST}:5173/api/health
+                icon: di:kaneo
+              - title: Coder
+                url: http://coder.robotics.lab
+                check-url: http://${ASRC_HOST}:8005/healthz
+                icon: di:coder
               - title: Dockge
                 url: http://${ASRC_HOST}:5001
                 icon: di:dockge
