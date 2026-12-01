@@ -79,7 +79,7 @@ The key is the same for every agent. `update.sh` keeps it in `.env`.
 | User info URL | `https://auth.autonomousrobotics.club/application/o/userinfo/`  |
 | Support PKCE  | On                                                              |
 
-`USER_CREATION=true` in the hub compose file creates a Beszel user on the first Authentik login. New users are regular users, make them admins in the `users` collection. A user whose email already exists in Beszel is linked to that account. Bind a group to the Beszel application in Authentik to choose who can log in.
+`USER_CREATION=true` in the hub compose file creates a Beszel user on the first Authentik login. New users are regular users, make them admins in the `users` collection. `SHARE_ALL_SYSTEMS=true` shows every system to every user, so new users do not need to be added to each system. A user whose email already exists in Beszel is linked to that account. Bind a group to the Beszel application in Authentik to choose who can log in.
 
 ## GPU
 
