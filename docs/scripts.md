@@ -65,6 +65,19 @@ Steps:
 
 Updates never reboot the server.
 
+### Options
+
+| Option         | Effect                                                                  |
+|----------------|-------------------------------------------------------------------------|
+| `--files-only` | Pulls the repo and updates compose, config and `.env` files in `STACKS_DIR`. Does not upgrade packages, pull images, restart stacks, run hooks or prune images |
+| `-h`, `--help` | Shows the options                                                       |
+
+```
+sudo bash ~/labnet/servers/<name>/update.sh --files-only
+```
+
+Running containers keep the old settings until the stack is restarted, with `update.sh`, `docker compose up -d` in the stack folder, or in Dockge.
+
 ## Deploying a stack
 
 For each stack in `STACKS`, in order:
@@ -72,8 +85,8 @@ For each stack in `STACKS`, in order:
 1. Copy every file in `servers/<name>/stacks/<stack>` to `STACKS_DIR/<stack>`, except `*.example` files and `hooks/`
 2. Create files from `*.example` templates when the target file does not exist
 3. Build `.env` from `server.env` and `.env.example`, keeping values that already exist
-4. `docker compose pull` and `docker compose up -d --remove-orphans`
-5. Run `hooks/after-deploy.sh <target dir>` when it exists
+4. `docker compose pull` and `docker compose up -d --remove-orphans`, skipped with `--files-only` and for stacks in `MANUAL_STACKS`
+5. Run `hooks/after-deploy.sh <target dir>` when it exists, skipped with `--files-only` and for stacks in `MANUAL_STACKS`
 
 Files edited by hand in `STACKS_DIR` are overwritten on the next update, except files created from templates, `.env` values and data folders.
 
@@ -84,6 +97,7 @@ Files edited by hand in `STACKS_DIR` are overwritten on the next update, except 
 | SERVER_NAME           | all          | Name used for the update timer                       |
 | STACKS_DIR            | all          | Where stacks are deployed, also used by Dockge       |
 | STACKS                | all          | Stacks to deploy, in order                           |
+| MANUAL_STACKS         | oracle       | Stacks from `STACKS` whose files are updated but that are never started or restarted by the scripts, `dockge` on oracle |
 | DOCKER_NETWORKS       | all          | External Docker networks to create                   |
 | UPDATE_SCHEDULE       | all          | systemd `OnCalendar` value, empty disables the timer |
 | UPDATE_PACKAGES       | all          | `true` to upgrade apt packages                       |

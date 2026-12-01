@@ -35,6 +35,16 @@ Web UI for managing Docker compose stacks.
 1. Open `http://<server>:5001`
 2. Create the admin account on first visit
 
+## Dockge on oracle
+
+oracle has little memory and Dockge uses about 100 MB, so it only runs when needed. It is in `MANUAL_STACKS`, so `install.sh` and `update.sh` copy its files but never start or restart it, and its restart policy is `no`, so it stays stopped after a reboot.
+
+```
+cd /opt/stacks/dockge
+sudo docker compose up -d
+sudo docker compose stop
+```
+
 ## Notes
 
 - Stacks deployed by `install.sh` show up in Dockge because they share `STACKS_DIR`

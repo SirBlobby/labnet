@@ -40,7 +40,7 @@ run_stack_hook() {
     fi
 }
 
-deploy_stack() {
+prepare_stack() {
     local stack_name="$1"
     local source_dir="$SERVER_DIR/stacks/$stack_name"
     local target_dir="$STACKS_DIR/$stack_name"
@@ -49,16 +49,44 @@ deploy_stack() {
         fail "Stack $stack_name has no compose.yaml in $source_dir"
     fi
 
-    log_info "Deploying $stack_name"
+    log_info "Updating files of $stack_name"
     mkdir -p "$target_dir"
     sync_stack_files "$source_dir" "$target_dir"
     create_missing_templates "$source_dir" "$target_dir"
     build_stack_env "$source_dir" "$target_dir"
+}
+
+is_manual_stack() {
+    local stack_name="$1"
+    local manual_stack_names manual_stack_name
+
+    read -ra manual_stack_names <<< "${MANUAL_STACKS:-}"
+    for manual_stack_name in "${manual_stack_names[@]}"; do
+        if [[ "$manual_stack_name" == "$stack_name" ]]; then
+            return 0
+        fi
+    done
+    return 1
+}
+
+deploy_stack() {
+    local stack_name="$1"
+    local source_dir="$SERVER_DIR/stacks/$stack_name"
+    local target_dir="$STACKS_DIR/$stack_name"
+
+    prepare_stack "$stack_name"
+    if is_manual_stack "$stack_name"; then
+        log_info "Not starting $stack_name, it is in MANUAL_STACKS"
+        return 0
+    fi
+
+    log_info "Deploying $stack_name"
     start_stack "$target_dir"
     run_stack_hook "$source_dir" "$target_dir"
 }
 
-deploy_all_stacks() {
+for_each_stack() {
+    local stack_action="$1"
     local stack_names stack_name
 
     if [[ "$(realpath -m "$STACKS_DIR")" == "$(realpath -m "$SERVER_DIR/stacks")" ]]; then
@@ -69,6 +97,14 @@ deploy_all_stacks() {
     read -ra stack_names <<< "$STACKS"
 
     for stack_name in "${stack_names[@]}"; do
-        deploy_stack "$stack_name"
+        "$stack_action" "$stack_name"
     done
+}
+
+deploy_all_stacks() {
+    for_each_stack deploy_stack
+}
+
+prepare_all_stacks() {
+    for_each_stack prepare_stack
 }

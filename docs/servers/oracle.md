@@ -44,7 +44,7 @@ VPN only names are records in the Netbird `robotics.lab` zone that point to the 
 | `npm.robotics.lab`      | NPM admin | 127.0.0.1:81    |
 | `docker.robotics.lab`   | Dockge  | 172.17.0.1:5001   |
 | `glance.robotics.lab`   | Glance  | 172.17.0.1:8084   |
-| `beszel.robotics.lab`   | Beszel  | 172.17.0.1:8085   |
+| `up.robotics.lab`   | Beszel  | 172.17.0.1:8085   |
 
 ## Setup
 
@@ -77,3 +77,4 @@ Check usage with `df -h /` and `docker system df`.
 - Only about 600 MiB of memory is free for Docker and all stacks, keep new stacks small and watch memory with `free -m`, see [authentik](../stacks/authentik.md)
 - Netbird and NPM use their built-in SQLite and Authentik has its own Postgres, so the VPN and logins do not depend on the database on ugreen
 - Ports 81 and 5001 should only be reached through the VPN, keep them closed in the security list
+- Dockge is not started by the scripts or at boot, start it by hand when needed, see [dockge](../stacks/dockge.md#dockge-on-oracle)

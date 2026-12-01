@@ -77,7 +77,7 @@ pages:
                 check-url: http://172.17.0.1:5001
                 icon: di:dockge
               - title: Beszel
-                url: http://beszel.robotics.lab
+                url: http://up.robotics.lab
                 check-url: http://172.17.0.1:8085
                 icon: di:beszel
 

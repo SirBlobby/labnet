@@ -13,7 +13,7 @@ main() {
     fi
 
     source "$repository_dir/scripts/lib/server.sh"
-    update_server "$server_dir"
+    update_server "$server_dir" "$@"
 }
 
 main "$@"

@@ -11,7 +11,7 @@ Lightweight server monitoring. The hub on oracle collects CPU, memory, swap, dis
 | Source      | `servers/oracle/stacks/beszel`, `servers/<name>/stacks/beszel-agent` |
 | Hub data    | `/opt/stacks/beszel/data`                          |
 | Agent key   | `STACKS_DIR/beszel-agent/.env`                     |
-| Address     | `http://beszel.robotics.lab`, VPN only             |
+| Address     | `http://up.robotics.lab`, VPN only             |
 
 ## Ports
 
@@ -45,9 +45,9 @@ The agents only accept connections from the hub that holds the matching key.
 ## Setup
 
 1. Run `update.sh` on oracle
-2. In the Netbird dashboard add an A record `beszel` in the `robotics.lab` zone that points to the oracle Netbird IP
-3. In NPM add a proxy host `beszel.robotics.lab` to `172.17.0.1:8085`, websockets on, access list `vpn-only`
-4. Open `http://beszel.robotics.lab` and create the admin account
+2. In the Netbird dashboard add an A record `up` in the `robotics.lab` zone that points to the oracle Netbird IP
+3. In NPM add a proxy host `up.robotics.lab` to `172.17.0.1:8085`, websockets on, access list `vpn-only`
+4. Open `http://up.robotics.lab` and create the admin account
 5. Click Add System and copy the public key
 6. On each server put the key in `STACKS_DIR/beszel-agent/.env` with quotes, then run `update.sh`:
    ```
