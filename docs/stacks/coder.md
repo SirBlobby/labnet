@@ -31,9 +31,24 @@ Coder, self hosted development workspaces that run as Docker containers on asrc.
 | Variable             | Description                                  |
 |----------------------|----------------------------------------------|
 | CODER_DB_PASSWORD    | Same value as `CODER_DB_PASSWORD` in `/volume1/docker/stacks/database/.env` on ugreen |
-| GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET | GitHub OAuth app for logins |
+| GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET | GitHub OAuth app for external auth, not for logins |
+| CODER_OIDC_CLIENT_ID, CODER_OIDC_CLIENT_SECRET | OAuth client of the `coder` application in Authentik |
 
-Anyone with a GitHub account can sign up (`CODER_OAUTH2_GITHUB_ALLOW_SIGNUPS` and `ALLOW_EVERYONE`). Only VPN users can reach the page.
+Logins go through Authentik only. GitHub is set up as external auth: each user links a GitHub account to their Coder account under Account, External Authentication, and workspaces use it for git. The GitHub OAuth app needs the callback URL `http://coder.robotics.lab/external-auth/github/callback`.
+
+## Login with Authentik
+
+In Authentik create an application with slug `coder` and an OAuth2/OpenID provider:
+
+| Field        | Value                                                     |
+|--------------|-----------------------------------------------------------|
+| Client type  | Confidential                                              |
+| Redirect URI | Strict, `http://coder.robotics.lab/api/v2/users/oidc/callback` |
+| Grant types  | Authorization Code, Refresh token                         |
+| Signing key  | `authentik Self-signed Certificate`                       |
+| Scopes       | `openid`, `profile` and a mapping that sends `email_verified: true` |
+
+Put the client ID and secret in `CODER_OIDC_CLIENT_ID` and `CODER_OIDC_CLIENT_SECRET`. Coder rejects emails that are not marked as verified.
 
 ## Access
 
