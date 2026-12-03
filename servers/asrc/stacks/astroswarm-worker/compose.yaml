@@ -1,6 +1,6 @@
 services:
   worker:
-    image: ghcr.io/sirblobby/astro-swarm-web-worker:latest
+    image: ghcr.io/gmu-asrc/astro-swarm-web-worker:latest
     container_name: astroswarm-worker
     pull_policy: always
     restart: unless-stopped

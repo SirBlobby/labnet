@@ -5,7 +5,7 @@ AstroSwarm evaluation worker. Polls an AstroSwarm server hosted elsewhere for jo
 | Item        | Value                                              |
 |-------------|----------------------------------------------------|
 | Server      | asrc                                               |
-| Image       | ghcr.io/sirblobby/astro-swarm-web-worker:latest    |
+| Image       | ghcr.io/gmu-asrc/astro-swarm-web-worker:latest    |
 | Container   | astroswarm-worker                                  |
 | Source      | `servers/asrc/stacks/astroswarm-worker`            |
 | Data        | `/opt/stacks/astroswarm-worker/data` (worker id)   |
