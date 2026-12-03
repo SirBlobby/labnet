@@ -6,7 +6,7 @@
 | OS          | Ubuntu 24.04                  |
 | Role        | GPU compute                   |
 | GPU         | NVIDIA                        |
-| Stacks      | authentik, kaneo, coder, typstdrive, beszel-agent, dockge |
+| Stacks      | authentik, kaneo, coder, typstdrive, astroswarm-worker, beszel-agent, dockge |
 | STACKS_DIR  | /opt/stacks                   |
 | Updates     | 05:00 daily, packages and stacks |
 
@@ -38,3 +38,4 @@ The install script sets up Docker, the NVIDIA Container Toolkit, the Netbird cli
 - Kaneo runs here and uses the `kaneo` database on ugreen, see [kaneo](../stacks/kaneo.md)
 - Authentik runs here with its own Postgres, see [authentik](../stacks/authentik.md). Docker waits for Netbird at boot (`WAIT_FOR_NETBIRD=true`) because Authentik is bound to the Netbird IP
 - The central database moved to ugreen, connect to it over the VPN, see [database](../stacks/database.md)
+- The AstroSwarm worker runs here and connects to a server hosted elsewhere, see [astroswarm-worker](../stacks/astroswarm-worker.md)

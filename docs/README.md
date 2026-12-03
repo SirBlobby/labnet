@@ -29,7 +29,7 @@
 |---------------------------------|--------------------------|----------------------|
 | [oracle](servers/oracle.md)     | Oracle Cloud (Ubuntu 26) | npm, netbird, dockge, glance, beszel, beszel-agent |
 | [arc](servers/arc.md)           | ARC Server (Ubuntu 26)   | dockge, beszel-agent |
-| [asrc](servers/asrc.md)         | ASRC (Ubuntu 24)         | authentik, kaneo, coder, typstdrive, beszel-agent, dockge |
+| [asrc](servers/asrc.md)         | ASRC (Ubuntu 24)         | authentik, kaneo, coder, typstdrive, astroswarm-worker, beszel-agent, dockge |
 | [ugreen](servers/ugreen.md)     | UGREEN NAS (UGOS)        | database, rustfs, immich, forgejo, beszel-agent, dockge |
 
 ## Stacks
@@ -47,5 +47,6 @@
 | [kaneo](stacks/kaneo.md)           | asrc                     | Project and task board               |
 | [coder](stacks/coder.md)           | asrc                     | Development workspaces               |
 | [typstdrive](stacks/typstdrive.md) | asrc                     | Shared Typst document editor         |
+| [astroswarm-worker](stacks/astroswarm-worker.md) | asrc            | AstroSwarm evaluation worker         |
 | [forgejo](stacks/forgejo.md)       | ugreen                   | Git hosting                          |
 | [beszel](stacks/beszel.md)         | hub on oracle, agent on all | Server and container monitoring   |
